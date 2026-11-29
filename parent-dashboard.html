@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Parent Dashboard | Paradox Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-base: #f5f3ef;
+      --surface-glass: rgba(255, 255, 255, 0.72);
+      --surface-strong: rgba(255, 255, 255, 0.88);
+      --border-glass: rgba(255, 255, 255, 0.85);
+      --border-subtle: rgba(17, 24, 39, 0.08);
+      --text-main: #111827;
+      --text-muted: #4b5563;
+      --accent-red: #b91c1c;
+      --accent-red-dark: #991b1b;
+      --accent-gold: #d97706;
+      --accent-gold-soft: rgba(217, 119, 6, 0.14);
+      --accent-red-soft: rgba(185, 28, 28, 0.12);
+      --shadow-glass: 0 14px 36px rgba(17, 24, 39, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background:
+        radial-gradient(circle at 12% 15%, rgba(185, 28, 28, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(217, 119, 6, 0.16), transparent 38%),
+        radial-gradient(circle at 60% 85%, rgba(185, 28, 28, 0.08), transparent 45%),
+        var(--bg-base);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    .glass-card {
+      background: var(--surface-glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-glass);
+      border-radius: 20px;
+      box-shadow: var(--shadow-glass);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-accent-bar {
+      height: 4px;
+      width: 100%;
+      background: linear-gradient(90deg, var(--accent-red), var(--accent-gold));
+    }
+
+    /* Top Navigation */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .topbar-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-main);
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-gold-soft);
+      color: #92400e;
+      border: 1px solid rgba(217, 119, 6, 0.28);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.15s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.99);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.65);
+      color: var(--text-main);
+      border-color: var(--border-subtle);
+    }
+
+    .btn-ghost:hover {
+      background: #ffffff;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-red), var(--accent-red-dark));
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(185, 28, 28, 0.22);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.06);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #f59e0b, var(--accent-gold));
+      color: #111827;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 28px 24px 56px;
+    }
+
+    .header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-red);
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      margin-top: 4px;
+    }
+
+    /* Remaining Hours Card */
+    .hours-banner {
+      margin-bottom: 22px;
+    }
+
+    .hours-banner .stat-body {
+      padding: 22px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .stat-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .stat-value {
+      font-size: 2.2rem;
+      font-weight: 800;
+      margin-top: 4px;
+    }
+
+    .stat-value.accent {
+      color: var(--accent-red);
+    }
+
+    .stat-meta {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .section-card .section-body {
+      padding: 22px 24px;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+    }
+
+    /* Session Reports */
+    .report-item {
+      background: var(--surface-strong);
+      border: 1px solid var(--border-subtle);
+      border-left: 4px solid var(--accent-gold);
+      border-radius: 14px;
+      padding: 15px 16px;
+      margin-bottom: 12px;
+    }
+
+    .report-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .report-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .report-topics {
+      font-weight: 700;
+      font-size: 0.96rem;
+      margin-bottom: 4px;
+    }
+
+    .report-notes {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* Quick Contact Box */
+    .quick-contact {
+      margin-top: 22px;
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 26px 16px;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      background: rgba(255, 255, 255, 0.55);
+      border-radius: 14px;
+      border: 1px dashed rgba(17, 24, 39, 0.16);
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand">
+        <span>Paradox Academy</span>
+        <span class="brand-badge">Parent Portal</span>
+      </a>
+      <div class="nav-actions">
+        <a href="index.html" class="btn btn-ghost">Back to Home</a>
+        <button type="button" id="parentSignOutBtn" class="btn btn-primary" onclick="handleParentSignOut()">Sign Out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="dashboardContent">
+      <div class="header-row">
+        <div>
+          <span class="eyebrow">Parent Overview</span>
+          <h1 id="welcomeHeading">Welcome back, Parent</h1>
+          <p class="subtitle" id="parentMeta">Remaining lesson hours and recent session feedback</p>
+        </div>
+        <div class="nav-actions">
+          <a id="whatsappTopupBtn" href="https://wa.me/27688763636?text=Hi%20Paradox%20Academy%2C%20I%20would%20like%20to%20top%20up%20lesson%20hours." target="_blank" rel="noopener noreferrer" class="btn btn-gold">
+            Request More Hours (WhatsApp)
+          </a>
+        </div>
+      </div>
+
+      <!-- Remaining Hours Only -->
+      <section class="glass-card hours-banner">
+        <div class="card-accent-bar"></div>
+        <div class="stat-body">
+          <div>
+            <div class="stat-label">Hours Remaining</div>
+            <div class="stat-value accent" id="totalRemainingHours">0.0 hrs</div>
+            <div class="stat-meta" id="totalAllocatedMeta">Updates automatically as sessions are completed</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Recent Session Reports (Auto-clears after 24 hours) -->
+      <section class="glass-card section-card">
+        <div class="card-accent-bar"></div>
+        <div class="section-body">
+          <div class="section-head">
+            <h2 class="section-title">Recent Session Report</h2>
+          </div>
+          <div id="reportsList" data-window-hours="24">
+            <div class="empty-state">No recent session report within the last 24 hours.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quick Contact / Support Card -->
+      <section class="glass-card section-card quick-contact">
+        <div class="card-accent-bar"></div>
+        <div class="section-body">
+          <h2 class="section-title">Need Help, Schedule Changes, or Extra Hours?</h2>
+          <p class="subtitle">Reach out to Paradox Academy directly via WhatsApp or email.</p>
+          <div class="contact-actions">
+            <a id="whatsappSupportBtn" href="https://wa.me/27688763636?text=Hi%20Paradox%20Academy%2C%20I%20need%20assistance%20with%20my%20parent%20account." target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              WhatsApp Support (068 876 3636)
+            </a>
+            <a href="mailto:sokisisibusiso71@gmail.com?subject=Paradox%20Academy%20Parent%20Support" class="btn btn-ghost">
+              Email Support
+            </a>
+            <a href="index.html" class="btn btn-ghost">
+              Book Another Subject
+            </a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="supabase-config.js"></script>
+  <script>
+    const sb = window.paradoxSupabase;
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function pruneExpiredReports() {
+      const container = document.getElementById('reportsList');
+      if (!container) return;
+
+      const parsedHours = Number(container.dataset.windowHours);
+      const windowHours = Number.isFinite(parsedHours) && parsedHours > 0 ? parsedHours : 24;
+      const maxAgeMs = windowHours * 60 * 60 * 1000;
+      const now = Date.now();
+
+      container.querySelectorAll('[data-created-at]').forEach((item) => {
+        const createdTime = Date.parse(item.dataset.createdAt);
+        if (!Number.isNaN(createdTime) && now - createdTime >= maxAgeMs) {
+          item.remove();
+        }
+      });
+
+      if (!container.querySelector('.report-item') && !container.querySelector('.empty-state')) {
+        container.innerHTML = '<div class="empty-state">No recent session report within the last 24 hours.</div>';
+      }
+    }
+
+    async function handleParentSignOut() {
+      if (sb) {
+        await sb.auth.signOut();
+      }
+      window.location.href = 'index.html';
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    });
+
+    async function loadParentDashboard() {
+      pruneExpiredReports();
+      if (!sb) return;
+
+      const { data: { session } } = await sb.auth.getSession();
+      if (!session) {
+        window.location.href = 'index.html';
+        return;
+      }
+
+      const userId = session.user.id;
+      const { data: profile } = await sb
+        .from('profiles')
+        .select('full_name, role')
+        .eq('id', userId)
+        .single();
+
+      if (profile?.full_name) {
+        document.getElementById('welcomeHeading').textContent = `Welcome back, ${profile.full_name}`;
+        const topupMsg = encodeURIComponent(`Hi Paradox Academy, I am ${profile.full_name} and would like to top up lesson hours.`);
+        const supportMsg = encodeURIComponent(`Hi Paradox Academy, I am ${profile.full_name} and need assistance with my parent account.`);
+        document.getElementById('whatsappTopupBtn').href = `https://wa.me/27688763636?text=${topupMsg}`;
+        document.getElementById('whatsappSupportBtn').href = `https://wa.me/27688763636?text=${supportMsg}`;
+      }
+
+      const { data: allocations } = await sb
+        .from('hour_allocations')
+        .select('id, learner_name, grade, subject, hours_total, hours_remaining')
+        .eq('parent_id', userId);
+
+      const allocList = allocations || [];
+      const totalRemaining = allocList.reduce((sum, a) => sum + Number(a.hours_remaining || 0), 0);
+      const totalAllocated = allocList.reduce((sum, a) => sum + Number(a.hours_total || 0), 0);
+
+      document.getElementById('totalRemainingHours').textContent = `${totalRemaining.toFixed(1)} hrs`;
+      if (allocList.length > 0) {
+        const summaryNames = allocList.map((a) => `${a.learner_name} (${Number(a.hours_remaining).toFixed(1)}h)`).join(', ');
+        document.getElementById('totalAllocatedMeta').textContent = `${totalAllocated.toFixed(1)} hrs total allocated — ${summaryNames}`;
+      }
+
+      const cutoffIso = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
+      const { data: reports } = await sb
+        .from('session_reports')
+        .select('id, session_date, hours_used, topics_covered, progress_notes, status, created_at')
+        .eq('parent_id', userId)
+        .gte('created_at', cutoffIso)
+        .order('created_at', { ascending: false });
+
+      const reportsContainer = document.getElementById('reportsList');
+      if (reports && reports.length > 0) {
+        reportsContainer.innerHTML = reports.map((r) => `
+          <div class="report-item" data-created-at="${escapeHtml(r.created_at)}">
+            <div class="report-meta">
+              <span>Date: ${escapeHtml(r.session_date)} &bull; ${Number(r.hours_used).toFixed(1)} hrs</span>
+              <span>Status: ${escapeHtml(r.status)}</span>
+            </div>
+            <div class="report-topics">${escapeHtml(r.topics_covered)}</div>
+            <div class="report-notes">${escapeHtml(r.progress_notes || 'No extra notes provided.')}</div>
+          </div>
+        `).join('');
+        pruneExpiredReports();
+      }
+    }
+
+    loadParentDashboard();
+  </script>
+</body>
+</html>

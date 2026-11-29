@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tutor Dashboard | Paradox Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-base: #f5f3ef;
+      --surface-glass: rgba(255, 255, 255, 0.74);
+      --surface-strong: rgba(255, 255, 255, 0.92);
+      --border-glass: rgba(255, 255, 255, 0.88);
+      --border-subtle: rgba(17, 24, 39, 0.09);
+      --text-main: #111827;
+      --text-muted: #4b5563;
+      --accent-red: #b91c1c;
+      --accent-red-dark: #991b1b;
+      --accent-gold: #d97706;
+      --accent-gold-soft: rgba(217, 119, 6, 0.14);
+      --accent-red-soft: rgba(185, 28, 28, 0.12);
+      --shadow-glass: 0 14px 36px rgba(17, 24, 39, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background:
+        radial-gradient(circle at 12% 15%, rgba(185, 28, 28, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(217, 119, 6, 0.16), transparent 38%),
+        radial-gradient(circle at 60% 85%, rgba(185, 28, 28, 0.08), transparent 45%),
+        var(--bg-base);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    .glass-card {
+      background: var(--surface-glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-glass);
+      border-radius: 20px;
+      box-shadow: var(--shadow-glass);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-accent-bar {
+      height: 4px;
+      width: 100%;
+      background: linear-gradient(90deg, var(--accent-red), var(--accent-gold));
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 13px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-main);
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-red-soft);
+      color: var(--accent-red);
+      border: 1px solid rgba(185, 28, 28, 0.25);
+    }
+
+    .overview-label {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      padding-left: 12px;
+      border-left: 1px solid var(--border-subtle);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px 15px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.15s ease, background-color 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.99);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--text-main);
+      border-color: var(--border-subtle);
+    }
+
+    .btn-ghost:hover {
+      background: #ffffff;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-red), var(--accent-red-dark));
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(185, 28, 28, 0.22);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      filter: brightness(1.06);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #f59e0b, var(--accent-gold));
+      color: #111827;
+    }
+
+    .plus-btn {
+      width: 38px;
+      height: 38px;
+      padding: 0;
+      border-radius: 12px;
+      font-size: 1.35rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    /* Tutor Dropdown Menu */
+    .user-menu {
+      position: relative;
+    }
+
+    .user-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid var(--border-subtle);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-main);
+      cursor: pointer;
+    }
+
+    .user-trigger:hover {
+      background: #ffffff;
+    }
+
+    .dropdown-panel {
+      display: none;
+      position: absolute;
+      right: 0;
+      top: calc(100% + 8px);
+      width: 220px;
+      background: var(--surface-strong);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-glass);
+      border-radius: 16px;
+      box-shadow: 0 18px 40px rgba(17, 24, 39, 0.14);
+      padding: 6px;
+      z-index: 40;
+    }
+
+    .dropdown-panel.open {
+      display: block;
+    }
+
+    .dropdown-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-main);
+      text-decoration: none;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .dropdown-item:hover {
+      background: var(--accent-gold-soft);
+    }
+
+    .dropdown-item.danger {
+      color: var(--accent-red);
+    }
+
+    .dropdown-item.danger:hover {
+      background: var(--accent-red-soft);
+    }
+
+    .dropdown-divider {
+      height: 1px;
+      background: var(--border-subtle);
+      margin: 4px 6px;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 24px 56px;
+    }
+
+    .header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-red);
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      margin-top: 4px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .stat-card .stat-body {
+      padding: 20px 22px;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .stat-value {
+      font-size: 1.95rem;
+      font-weight: 800;
+      margin-top: 6px;
+    }
+
+    .stat-value.accent {
+      color: var(--accent-red);
+    }
+
+    .stat-meta {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .section-card {
+      margin-bottom: 22px;
+    }
+
+    .section-card .section-body {
+      padding: 22px 24px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .student-row, .report-row {
+      background: var(--surface-strong);
+      border: 1px solid var(--border-subtle);
+      border-left: 4px solid var(--accent-red);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .student-row:last-child, .report-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 24px 16px;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      background: rgba(255, 255, 255, 0.55);
+      border-radius: 14px;
+      border: 1px dashed rgba(17, 24, 39, 0.16);
+    }
+
+    /* Full-Screen Blurred Overlay Modal (Students Pop-Up) */
+    .overlay-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(17, 24, 39, 0.48);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 28px 20px;
+      overflow-y: auto;
+    }
+
+    .overlay-backdrop.open {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .overlay-modal {
+      width: 100%;
+      max-width: 860px;
+      background: var(--surface-strong);
+      border: 1px solid var(--border-glass);
+      border-radius: 24px;
+      box-shadow: 0 28px 70px rgba(17, 24, 39, 0.28);
+      overflow: hidden;
+      margin: auto;
+    }
+
+    .overlay-body {
+      padding: 24px 26px 28px;
+    }
+
+    .overlay-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 10px;
+    }
+
+    .overlay-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    /* Standard Form Modals */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(17, 24, 39, 0.45);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      padding: 20px;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 580px;
+      background: var(--surface-strong);
+      border: 1px solid var(--border-glass);
+      border-radius: 22px;
+      box-shadow: 0 24px 60px rgba(17, 24, 39, 0.22);
+      overflow: hidden;
+      margin: auto;
+    }
+
+    .modal-body {
+      padding: 22px 24px 26px;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .modal-title {
+      font-size: 1.18rem;
+      font-weight: 800;
+    }
+
+    .close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.85);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-main);
+      cursor: pointer;
+    }
+
+    .close-btn:hover {
+      background: #ffffff;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 600px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    .field-hint {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: -2px;
+      margin-bottom: 6px;
+    }
+
+    .file-box {
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px dashed rgba(185, 28, 28, 0.32);
+      background: rgba(255, 255, 255, 0.85);
+    }
+
+    .file-status {
+      margin-top: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      word-break: break-word;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1px solid rgba(17, 24, 39, 0.16);
+      background: rgba(255, 255, 255, 0.95);
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: var(--text-main);
+    }
+
+    input[type="file"] {
+      padding: 8px 10px;
+      font-size: 0.84rem;
+      background: #ffffff;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid rgba(185, 28, 28, 0.28);
+      border-color: var(--accent-red);
+    }
+
+    textarea {
+      min-height: 84px;
+      resize: vertical;
+    }
+
+    .feedback {
+      margin-top: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <a href="index.html" class="brand">
+          <span>Paradox Academy</span>
+          <span class="brand-badge">Tutor Portal</span>
+        </a>
+        <span class="overview-label">Overview</span>
+      </div>
+
+      <div class="nav-actions">
+        <button type="button" class="btn btn-ghost" onclick="openStudentsOverlay()">Students</button>
+
+        <div class="user-menu" id="tutorMenuWrap">
+          <button type="button" class="user-trigger" id="tutorMenuBtn" onclick="toggleTutorMenu(event)">
+            <span id="headerTutorName">Tutor</span>
+            <span>&#9662;</span>
+          </button>
+          <div class="dropdown-panel" id="tutorDropdown" role="menu">
+            <button type="button" class="dropdown-item" role="menuitem" onclick="openStudentsOverlay()">
+              <span>Students</span>
+            </button>
+            <button type="button" class="dropdown-item" role="menuitem" onclick="openModal('profileModal')">
+              <span>Profile Settings</span>
+            </button>
+            <button type="button" class="dropdown-item" role="menuitem" onclick="openModal('bankingModal')">
+              <span>Banking Details</span>
+            </button>
+            <a href="https://wa.me/27688763636?text=Hi%20Paradox%20Academy%20Admin%2C%20I%20need%20assistance%20with%20my%20tutor%20portal." target="_blank" rel="noopener noreferrer" class="dropdown-item" role="menuitem">
+              <span>WhatsApp Admin</span>
+            </a>
+            <div class="dropdown-divider"></div>
+            <button type="button" class="dropdown-item danger" role="menuitem" onclick="handleTutorSignOut()">
+              <span>Sign Out</span>
+            </button>
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-primary plus-btn" id="openSessionModalBtn" onclick="openModal('sessionModal')" title="Log a Completed Session" aria-label="Log a Completed Session">+</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="dashboardContent">
+      <div class="header-row">
+        <div>
+          <span class="eyebrow">Tutor Workspace</span>
+          <h1 id="tutorWelcome">Welcome, Tutor</h1>
+          <p class="subtitle" id="tutorMeta">Session pay out (R100/hr), student hours, and session reports</p>
+        </div>
+      </div>
+
+      <!-- Summary Stats -->
+      <section class="stats-grid">
+        <div class="glass-card stat-card">
+          <div class="card-accent-bar"></div>
+          <div class="stat-body">
+            <div class="stat-label">Number of Students</div>
+            <div class="stat-value" id="assignedCount">0</div>
+            <div class="stat-meta" id="remainingAssignedMeta">Click Students in the top bar to view hours left</div>
+          </div>
+        </div>
+
+        <div class="glass-card stat-card">
+          <div class="card-accent-bar"></div>
+          <div class="stat-body">
+            <div class="stat-label">Pay Out</div>
+            <div class="stat-value accent" id="payOutAmount">R 0</div>
+          </div>
+        </div>
+
+        <div class="glass-card stat-card">
+          <div class="card-accent-bar"></div>
+          <div class="stat-body">
+            <div class="stat-label">Pending Session Reports</div>
+            <div class="stat-value" id="pendingReportsCount">0</div>
+            <div class="stat-meta" id="pendingReportsMeta">0 session reports in last 24h</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pending / Submitted Session Reports Card -->
+      <section class="glass-card section-card" id="pendingReportsCard">
+        <div class="card-accent-bar"></div>
+        <div class="section-body">
+          <div class="section-head">
+            <h2 class="section-title">Session Reports (24h Window)</h2>
+          </div>
+          <div id="tutorReportsList">
+            <div class="empty-state">No session reports submitted within the last 24 hours.</div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Full-Screen Blurred Overlay Pop-Up: Assigned Students & Remaining Hours -->
+  <div class="overlay-backdrop" id="studentsOverlay" onclick="handleOverlayBackdropClick(event, 'studentsOverlay')">
+    <div class="overlay-modal">
+      <div class="card-accent-bar"></div>
+      <div class="overlay-body">
+        <div class="overlay-head">
+          <h2 class="overlay-title">Assigned Students &amp; Remaining Hours</h2>
+          <button type="button" class="close-btn" onclick="closeOverlayModal('studentsOverlay')" aria-label="Close">&times;</button>
+        </div>
+        <p class="subtitle" style="margin-bottom:16px;">Remaining hours deplete automatically based on submitted session lengths.</p>
+        <div id="assignedPackagesList">
+          <div class="empty-state">No students assigned yet. Remaining hours deplete automatically based on submitted session lengths.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 1: Log Session Report (+ Button) -->
+  <div class="modal-backdrop" id="sessionModal" onclick="handleBackdropClick(event, 'sessionModal')">
+    <div class="modal-card">
+      <div class="card-accent-bar"></div>
+      <div class="modal-body">
+        <div class="modal-header">
+          <h2 class="modal-title">Log a Completed Session</h2>
+          <button type="button" class="close-btn" onclick="closeModal('sessionModal')" aria-label="Close">&times;</button>
+        </div>
+        <form id="sessionReportForm" onsubmit="handleSessionReportSubmit(event)">
+          <div class="form-group">
+            <label for="packageSelect">Student</label>
+            <select id="packageSelect" required>
+              <option value="">Select a student...</option>
+            </select>
+          </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="sessionDate">Session Date</label>
+              <input type="date" id="sessionDate" required />
+            </div>
+            <div class="form-group">
+              <label for="hoursUsed">Hours Used</label>
+              <input type="number" id="hoursUsed" min="0.5" max="12" step="0.5" value="1.5" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="topicsCovered">Topics Covered</label>
+            <input type="text" id="topicsCovered" required placeholder="e.g. Euclidean Geometry &amp; Circle Theorems" />
+          </div>
+          <div class="form-group">
+            <label for="progressNotes">Progress &amp; Homework Notes</label>
+            <textarea id="progressNotes" placeholder="Key takeaways, strengths, and tasks for the student..."></textarea>
+          </div>
+          <button type="submit" id="submitReportBtn" class="btn btn-primary" style="width:100%;">Submit Session Report</button>
+          <p class="feedback" id="reportFeedback"></p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Profile Settings (From Tutor Dropdown) -->
+  <div class="modal-backdrop" id="profileModal" onclick="handleBackdropClick(event, 'profileModal')">
+    <div class="modal-card">
+      <div class="card-accent-bar"></div>
+      <div class="modal-body">
+        <div class="modal-header">
+          <h2 class="modal-title">Profile Settings</h2>
+          <button type="button" class="close-btn" onclick="closeModal('profileModal')" aria-label="Close">&times;</button>
+        </div>
+        <form id="profileForm" onsubmit="handleProfileSave(event)">
+          <div class="form-group">
+            <label for="profileFullName">Full Name</label>
+            <input type="text" id="profileFullName" required placeholder="Your full name" />
+          </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="profileEmail">Email Address</label>
+              <input type="email" id="profileEmail" required placeholder="tutor@example.com" />
+            </div>
+            <div class="form-group">
+              <label for="profilePhone">Phone / WhatsApp Number</label>
+              <input type="text" id="profilePhone" placeholder="e.g. +27 68 876 3636" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="cvUpload">Upload CV (PDF)</label>
+            <p class="field-hint">Update your CV anytime without contacting admin (PDF only).</p>
+            <div class="file-box">
+              <input type="file" id="cvUpload" accept=".pdf,application/pdf" onchange="updateFileStatus('cvUpload', 'cvFileStatus', 'No CV uploaded yet.')" />
+              <div class="file-status" id="cvFileStatus">No CV uploaded yet.</div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="idUpload">Upload ID (Picture or PDF)</label>
+            <p class="field-hint">Accepted formats: JPG, PNG, WEBP, or PDF.</p>
+            <div class="file-box">
+              <input type="file" id="idUpload" accept=".pdf,image/*,application/pdf" onchange="updateFileStatus('idUpload', 'idFileStatus', 'No ID document uploaded yet.')" />
+              <div class="file-status" id="idFileStatus">No ID document uploaded yet.</div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="extraDocsUpload">Extra Documents (PDF or Picture)</label>
+            <p class="field-hint">Upload qualifications, certificates, or supporting documents anytime.</p>
+            <div class="file-box">
+              <input type="file" id="extraDocsUpload" accept=".pdf,image/*,application/pdf" multiple onchange="updateFileStatus('extraDocsUpload', 'extraDocsStatus', 'No extra documents uploaded yet.')" />
+              <div class="file-status" id="extraDocsStatus">No extra documents uploaded yet.</div>
+            </div>
+          </div>
+
+          <button type="submit" id="saveProfileBtn" class="btn btn-primary" style="width:100%;">Save Profile &amp; Documents</button>
+          <p class="feedback" id="profileFeedback"></p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 3: Banking Details (From Tutor Dropdown) -->
+  <div class="modal-backdrop" id="bankingModal" onclick="handleBackdropClick(event, 'bankingModal')">
+    <div class="modal-card">
+      <div class="card-accent-bar"></div>
+      <div class="modal-body">
+        <div class="modal-header">
+          <h2 class="modal-title">Payout &amp; Banking Details</h2>
+          <button type="button" class="close-btn" onclick="closeModal('bankingModal')" aria-label="Close">&times;</button>
+        </div>
+        <form id="bankingForm" onsubmit="handleBankingSave(event)">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="bankName">Bank Name</label>
+              <input type="text" id="bankName" placeholder="e.g. Capitec / FNB / Standard Bank" />
+            </div>
+            <div class="form-group">
+              <label for="accountHolder">Account Holder</label>
+              <input type="text" id="accountHolder" placeholder="Full name on account" />
+            </div>
+            <div class="form-group">
+              <label for="accountNumber">Account Number</label>
+              <input type="text" id="accountNumber" placeholder="Account number" />
+            </div>
+            <div class="form-group">
+              <label for="branchCode">Branch Code</label>
+              <input type="text" id="branchCode" placeholder="e.g. 470010" />
+            </div>
+          </div>
+          <button type="submit" id="saveBankingBtn" class="btn btn-gold" style="width:100%;">Save Banking Details</button>
+          <p class="feedback" id="bankingFeedback"></p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="supabase-config.js"></script>
+  <script>
+    const sb = window.paradoxSupabase;
+    let currentTutorId = null;
+    let tutorAllocations = [];
+    let currentProfile = null;
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function openModal(id) {
+      document.getElementById('tutorDropdown')?.classList.remove('open');
+      const modal = document.getElementById(id);
+      if (!modal) return;
+
+      if (id === 'sessionModal') {
+        const dateInput = document.getElementById('sessionDate');
+        if (dateInput && !dateInput.value) {
+          dateInput.value = new Date().toISOString().split('T')[0];
+        }
+      }
+
+      if (id === 'profileModal' && currentProfile) {
+        document.getElementById('profileFullName').value = currentProfile.full_name || '';
+        document.getElementById('profileEmail').value = currentProfile.email || '';
+        document.getElementById('profilePhone').value = currentProfile.phone || '';
+        document.getElementById('cvFileStatus').textContent = currentProfile.cv_path ? `Uploaded: ${currentProfile.cv_path}` : 'No CV uploaded yet.';
+        document.getElementById('idFileStatus').textContent = currentProfile.id_doc_path ? `Uploaded: ${currentProfile.id_doc_path}` : 'No ID document uploaded yet.';
+        const extraCount = Array.isArray(currentProfile.extra_docs_paths) ? currentProfile.extra_docs_paths.length : 0;
+        document.getElementById('extraDocsStatus').textContent = extraCount ? `${extraCount} extra document(s) uploaded.` : 'No extra documents uploaded yet.';
+      }
+
+      if (id === 'bankingModal' && currentProfile) {
+        document.getElementById('bankName').value = currentProfile.bank_name || '';
+        document.getElementById('accountHolder').value = currentProfile.account_holder || '';
+        document.getElementById('accountNumber').value = currentProfile.account_number || '';
+        document.getElementById('branchCode').value = currentProfile.branch_code || '';
+      }
+
+      modal.classList.add('open');
+    }
+
+    function closeModal(id) {
+      const modal = document.getElementById(id);
+      if (!modal) return;
+      modal.classList.remove('open');
+      modal.querySelectorAll('form').forEach((form) => form.reset());
+      modal.querySelectorAll('.feedback').forEach((fb) => {
+        fb.textContent = '';
+      });
+      updateFileStatus('cvUpload', 'cvFileStatus', 'No CV uploaded yet.');
+      updateFileStatus('idUpload', 'idFileStatus', 'No ID document uploaded yet.');
+      updateFileStatus('extraDocsUpload', 'extraDocsStatus', 'No extra documents uploaded yet.');
+    }
+
+    function openStudentsOverlay() {
+      document.getElementById('tutorDropdown')?.classList.remove('open');
+      document.getElementById('studentsOverlay')?.classList.add('open');
+    }
+
+    function closeOverlayModal(overlayId) {
+      document.getElementById(overlayId)?.classList.remove('open');
+    }
+
+    function handleOverlayBackdropClick(e, overlayId) {
+      if (e.target.id === overlayId) {
+        closeOverlayModal(overlayId);
+      }
+    }
+
+    function handleBackdropClick(e, id) {
+      if (e.target.id === id) {
+        closeModal(id);
+      }
+    }
+
+    function toggleTutorMenu(e) {
+      e.stopPropagation();
+      document.getElementById('tutorDropdown')?.classList.toggle('open');
+    }
+
+    function updateFileStatus(inputId, statusId, emptyText) {
+      const input = document.getElementById(inputId);
+      const status = document.getElementById(statusId);
+      if (!input || !status) return;
+
+      if (!input.files || input.files.length === 0) {
+        status.textContent = emptyText;
+        return;
+      }
+
+      const names = Array.from(input.files).map((f) => f.name);
+      status.textContent = `Selected: ${names.join(', ')}`;
+    }
+
+    async function handleTutorSignOut() {
+      if (sb) {
+        await sb.auth.signOut();
+      }
+      window.location.href = 'index.html';
+    }
+
+    document.addEventListener('click', () => {
+      document.getElementById('tutorDropdown')?.classList.remove('open');
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        document.getElementById('tutorDropdown')?.classList.remove('open');
+        document.querySelectorAll('.overlay-backdrop.open').forEach((el) => {
+          el.classList.remove('open');
+        });
+        document.querySelectorAll('.modal-backdrop.open').forEach((el) => {
+          closeModal(el.id);
+        });
+      }
+    });
+
+    async function loadTutorDashboard() {
+      if (!sb) return;
+      const { data: { session } } = await sb.auth.getSession();
+      if (!session) {
+        window.location.href = 'index.html';
+        return;
+      }
+
+      currentTutorId = session.user.id;
+      const { data: profile } = await sb
+        .from('profiles')
+        .select('*')
+        .eq('id', currentTutorId)
+        .single();
+
+      currentProfile = profile || null;
+      const tutorName = profile?.full_name || 'Tutor';
+      document.getElementById('headerTutorName').textContent = tutorName;
+      document.getElementById('tutorWelcome').textContent = `Welcome, ${tutorName}`;
+
+      const { data: allocations } = await sb
+        .from('hour_allocations')
+        .select('*')
+        .eq('tutor_id', currentTutorId)
+        .order('created_at', { ascending: false });
+
+      tutorAllocations = allocations || [];
+      document.getElementById('assignedCount').textContent = String(tutorAllocations.length);
+
+      const totalHoursLeft = tutorAllocations.reduce((sum, a) => sum + Number(a.hours_remaining || 0), 0);
+      document.getElementById('remainingAssignedMeta').textContent = `${totalHoursLeft.toFixed(1)} hrs remaining across assigned learners`;
+
+      const packageSelect = document.getElementById('packageSelect');
+      packageSelect.innerHTML = '<option value="">Select a student...</option>' + tutorAllocations
+        .map((a) => `<option value="${escapeHtml(a.id)}">${escapeHtml(a.learner_name)}</option>`)
+        .join('');
+
+      const packagesList = document.getElementById('assignedPackagesList');
+      if (!tutorAllocations.length) {
+        packagesList.innerHTML = '<div class="empty-state">No students assigned yet. Remaining hours deplete automatically based on submitted session lengths.</div>';
+      } else {
+        packagesList.innerHTML = tutorAllocations.map((a) => `
+          <div class="student-row">
+            <div>
+              <strong>${escapeHtml(a.learner_name)}</strong>
+              <div class="subtitle" style="margin-top:2px;">${escapeHtml(a.grade)} &bull; ${escapeHtml(a.subject)}</div>
+            </div>
+            <div style="text-align:right;">
+              <strong>${Number(a.hours_remaining).toFixed(1)} hrs left</strong>
+              <div class="subtitle" style="margin-top:2px;">of ${Number(a.hours_total).toFixed(1)} hrs total</div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      const { data: allTutorReports } = await sb
+        .from('session_reports')
+        .select('*')
+        .eq('tutor_id', currentTutorId);
+
+      const unpaidHours = (allTutorReports || [])
+        .filter((r) => r.status !== 'paid')
+        .reduce((sum, r) => sum + Number(r.hours_used || 0), 0);
+      document.getElementById('payOutAmount').textContent = `R ${(unpaidHours * 100).toFixed(0)}`;
+
+      const cutoffIso = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
+      const { data: recentReports } = await sb
+        .from('session_reports')
+        .select('*')
+        .eq('tutor_id', currentTutorId)
+        .gte('created_at', cutoffIso)
+        .order('created_at', { ascending: false });
+
+      const recentList = recentReports || [];
+      const pendingOnly = recentList.filter((r) => r.status === 'pending');
+      document.getElementById('pendingReportsCount').textContent = String(pendingOnly.length);
+      document.getElementById('pendingReportsMeta').textContent = `${recentList.length} report(s) in last 24h`;
+
+      const reportsContainer = document.getElementById('tutorReportsList');
+      if (!recentList.length) {
+        reportsContainer.innerHTML = '<div class="empty-state">No session reports submitted within the last 24 hours.</div>';
+      } else {
+        const allocMap = {};
+        tutorAllocations.forEach((a) => {
+          allocMap[a.id] = a.learner_name;
+        });
+
+        reportsContainer.innerHTML = recentList.map((r) => `
+          <div class="report-row">
+            <div>
+              <strong>${escapeHtml(allocMap[r.allocation_id] || 'Learner')} &bull; ${Number(r.hours_used).toFixed(1)} hrs</strong>
+              <div style="font-size:0.9rem;margin-top:2px;">${escapeHtml(r.topics_covered)}</div>
+              <div class="subtitle" style="margin-top:2px;">Date: ${escapeHtml(r.session_date)} &bull; Status: ${escapeHtml(r.status)}</div>
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    async function handleSessionReportSubmit(e) {
+      e.preventDefault();
+      if (!sb || !currentTutorId) return;
+
+      const allocationId = document.getElementById('packageSelect').value;
+      const alloc = tutorAllocations.find((a) => a.id === allocationId);
+      const fb = document.getElementById('reportFeedback');
+      const btn = document.getElementById('submitReportBtn');
+
+      if (!alloc) {
+        fb.style.color = '#b91c1c';
+        fb.textContent = 'Please select an assigned student.';
+        return;
+      }
+
+      btn.disabled = true;
+      const payload = {
+        allocation_id: alloc.id,
+        tutor_id: currentTutorId,
+        parent_id: alloc.parent_id,
+        session_date: document.getElementById('sessionDate').value,
+        hours_used: Number(document.getElementById('hoursUsed').value),
+        topics_covered: document.getElementById('topicsCovered').value.trim(),
+        progress_notes: document.getElementById('progressNotes').value.trim(),
+        status: 'pending'
+      };
+
+      const { error } = await sb.from('session_reports').insert([payload]);
+      btn.disabled = false;
+
+      if (error) {
+        fb.style.color = '#b91c1c';
+        fb.textContent = error.message;
+        return;
+      }
+
+      fb.style.color = '#15803d';
+      fb.textContent = 'Session report submitted! Remaining hours and pay out updated.';
+      await loadTutorDashboard();
+      setTimeout(() => closeModal('sessionModal'), 800);
+    }
+
+    async function uploadDocIfSelected(inputId, folderName) {
+      const input = document.getElementById(inputId);
+      if (!input || !input.files || !input.files.length) return null;
+
+      const file = input.files[0];
+      const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+      const filePath = `${currentTutorId}/${folderName}/${Date.now()}_${safeName}`;
+
+      const { error } = await sb.storage.from('tutor-docs').upload(filePath, file, { upsert: true });
+      if (error) throw error;
+      return filePath;
+    }
+
+    async function handleProfileSave(e) {
+      e.preventDefault();
+      if (!sb || !currentTutorId) return;
+
+      const btn = document.getElementById('saveProfileBtn');
+      const fb = document.getElementById('profileFeedback');
+      btn.disabled = true;
+      fb.style.color = '#4b5563';
+      fb.textContent = 'Saving profile & documents...';
+
+      try {
+        const cvPath = await uploadDocIfSelected('cvUpload', 'cv');
+        const idPath = await uploadDocIfSelected('idUpload', 'id');
+
+        const extraInput = document.getElementById('extraDocsUpload');
+        const extraPaths = Array.isArray(currentProfile?.extra_docs_paths) ? [...currentProfile.extra_docs_paths] : [];
+        if (extraInput?.files?.length) {
+          for (const file of Array.from(extraInput.files)) {
+            const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+            const path = `${currentTutorId}/extra/${Date.now()}_${safeName}`;
+            const { error: upErr } = await sb.storage.from('tutor-docs').upload(path, file, { upsert: true });
+            if (upErr) throw upErr;
+            extraPaths.push(path);
+          }
+        }
+
+        const updates = {
+          full_name: document.getElementById('profileFullName').value.trim(),
+          email: document.getElementById('profileEmail').value.trim().toLowerCase(),
+          phone: document.getElementById('profilePhone').value.trim(),
+          cv_path: cvPath || currentProfile?.cv_path || null,
+          id_doc_path: idPath || currentProfile?.id_doc_path || null,
+          extra_docs_paths: extraPaths
+        };
+
+        const { error } = await sb.from('profiles').update(updates).eq('id', currentTutorId);
+        if (error) throw error;
+
+        fb.style.color = '#15803d';
+        fb.textContent = 'Profile and documents saved.';
+        await loadTutorDashboard();
+      } catch (err) {
+        fb.style.color = '#b91c1c';
+        fb.textContent = err.message || 'Could not save profile.';
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function handleBankingSave(e) {
+      e.preventDefault();
+      if (!sb || !currentTutorId) return;
+
+      const btn = document.getElementById('saveBankingBtn');
+      const fb = document.getElementById('bankingFeedback');
+      btn.disabled = true;
+
+      const { error } = await sb.from('profiles').update({
+        bank_name: document.getElementById('bankName').value.trim(),
+        account_holder: document.getElementById('accountHolder').value.trim(),
+        account_number: document.getElementById('accountNumber').value.trim(),
+        branch_code: document.getElementById('branchCode').value.trim()
+      }).eq('id', currentTutorId);
+
+      btn.disabled = false;
+      if (error) {
+        fb.style.color = '#b91c1c';
+        fb.textContent = error.message;
+        return;
+      }
+
+      fb.style.color = '#15803d';
+      fb.textContent = 'Banking details saved.';
+      await loadTutorDashboard();
+    }
+
+    loadTutorDashboard();
+  </script>
+</body>
+</html>

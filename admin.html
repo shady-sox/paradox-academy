@@ -1,0 +1,1586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel | Paradox Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-base: #f5f3ef;
+      --surface-glass: rgba(255, 255, 255, 0.72);
+      --surface-strong: rgba(255, 255, 255, 0.92);
+      --border-glass: rgba(255, 255, 255, 0.85);
+      --border-subtle: rgba(17, 24, 39, 0.08);
+      --text-main: #111827;
+      --text-muted: #4b5563;
+      --accent-red: #b91c1c;
+      --accent-red-dark: #991b1b;
+      --accent-gold: #d97706;
+      --accent-gold-soft: rgba(217, 119, 6, 0.14);
+      --accent-red-soft: rgba(185, 28, 28, 0.12);
+      --shadow-glass: 0 14px 36px rgba(17, 24, 39, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background:
+        radial-gradient(circle at 12% 15%, rgba(185, 28, 28, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(217, 119, 6, 0.16), transparent 38%),
+        radial-gradient(circle at 60% 85%, rgba(185, 28, 28, 0.08), transparent 45%),
+        var(--bg-base);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    .glass-card {
+      background: var(--surface-glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-glass);
+      border-radius: 20px;
+      box-shadow: var(--shadow-glass);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-accent-bar {
+      height: 4px;
+      width: 100%;
+      background: linear-gradient(90deg, var(--accent-red), var(--accent-gold));
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-main);
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-red-soft);
+      color: var(--accent-red);
+      border: 1px solid rgba(185, 28, 28, 0.25);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px 15px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.15s ease, background-color 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 0.8rem;
+      border-radius: 9px;
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.99);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.65);
+      color: var(--text-main);
+      border-color: var(--border-subtle);
+    }
+
+    .btn-ghost:hover {
+      background: #ffffff;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-red), var(--accent-red-dark));
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(185, 28, 28, 0.22);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #f59e0b, var(--accent-gold));
+      color: #111827;
+    }
+
+    /* Admin Auth Gate Card */
+    .auth-gate-wrap {
+      max-width: 480px;
+      margin: 36px auto;
+    }
+
+    .auth-gate-body {
+      padding: 26px 28px 30px;
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 16px 0 18px;
+    }
+
+    /* 3-Dots Menu */
+    .more-menu {
+      position: relative;
+    }
+
+    .dots-btn {
+      width: 38px;
+      height: 38px;
+      padding: 0;
+      border-radius: 12px;
+      font-size: 1.25rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .more-dropdown {
+      display: none;
+      position: absolute;
+      right: 0;
+      top: calc(100% + 8px);
+      width: 240px;
+      background: var(--surface-strong);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-glass);
+      border-radius: 16px;
+      box-shadow: 0 18px 40px rgba(17, 24, 39, 0.14);
+      padding: 6px;
+      z-index: 50;
+    }
+
+    .more-dropdown.open {
+      display: block;
+    }
+
+    .more-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border: none;
+      border-radius: 11px;
+      background: transparent;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-main);
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .more-item:hover {
+      background: var(--accent-gold-soft);
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 28px 24px 56px;
+    }
+
+    .header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-red);
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      margin-top: 4px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .stat-card .stat-body {
+      padding: 18px 20px;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .stat-value {
+      font-size: 1.9rem;
+      font-weight: 800;
+      margin-top: 4px;
+    }
+
+    .stat-value.accent {
+      color: var(--accent-red);
+    }
+
+    .section-card {
+      margin-bottom: 22px;
+    }
+
+    .section-card .section-body {
+      padding: 22px 24px;
+    }
+
+    .section-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 600px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(17, 24, 39, 0.16);
+      background: rgba(255, 255, 255, 0.92);
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: var(--text-main);
+    }
+
+    .feedback {
+      margin-top: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      background: var(--surface-strong);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-subtle);
+      vertical-align: top;
+    }
+
+    th {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.78);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .action-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: capitalize;
+      background: var(--accent-gold-soft);
+      color: #92400e;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 22px;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.65);
+      border-radius: 14px;
+    }
+
+    /* Full-Screen Blurred Overlay Modal */
+    .overlay-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(17, 24, 39, 0.48);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 28px 20px;
+      overflow-y: auto;
+    }
+
+    .overlay-backdrop.open {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .overlay-modal {
+      width: 100%;
+      max-width: 980px;
+      background: var(--surface-strong);
+      border: 1px solid var(--border-glass);
+      border-radius: 24px;
+      box-shadow: 0 28px 70px rgba(17, 24, 39, 0.28);
+      overflow: hidden;
+      margin: auto;
+    }
+
+    .overlay-body {
+      padding: 24px 26px 28px;
+    }
+
+    .overlay-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 10px;
+    }
+
+    .overlay-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .close-overlay-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.9);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-main);
+      cursor: pointer;
+    }
+
+    .close-overlay-btn:hover {
+      background: #ffffff;
+    }
+
+    /* Renew Hours Small Modal */
+    .renew-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 95;
+      background: rgba(17, 24, 39, 0.52);
+      backdrop-filter: blur(6px);
+      padding: 20px;
+    }
+
+    .renew-backdrop.open {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .renew-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface-strong);
+      border: 1px solid var(--border-glass);
+      border-radius: 20px;
+      box-shadow: 0 24px 60px rgba(17, 24, 39, 0.26);
+      overflow: hidden;
+    }
+
+    .renew-body {
+      padding: 20px 22px 24px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand">
+        <span>Paradox Academy</span>
+        <span class="brand-badge">Admin Control</span>
+      </a>
+      <div class="nav-actions" id="adminAuthedNav" style="display:none;">
+        <a href="parent-dashboard.html" class="btn btn-ghost">Parent View</a>
+        <a href="tutor-dashboard.html" class="btn btn-ghost">Tutor View</a>
+
+        <div class="more-menu" id="adminMoreMenu">
+          <button type="button" class="btn btn-ghost dots-btn" id="adminDotsBtn" onclick="toggleMoreMenu(event)" title="More Admin Lists" aria-label="More Admin Lists">&#8942;</button>
+          <div class="more-dropdown" id="adminMoreDropdown">
+            <button type="button" class="more-item" onclick="openOverlayModal('tutorPayoutsOverlay')">
+              <span>Tutor Payouts</span>
+            </button>
+            <button type="button" class="more-item" onclick="openOverlayModal('learnerAllocationsOverlay')">
+              <span>Learner Hour Allocation</span>
+            </button>
+            <button type="button" class="more-item" onclick="openOverlayModal('whitelistedTutorsOverlay')">
+              <span>Whitelisted Tutors</span>
+            </button>
+            <button type="button" class="more-item" onclick="openOverlayModal('approvedParentsOverlay')">
+              <span>Approved Parents</span>
+            </button>
+            <button type="button" class="more-item" onclick="openOverlayModal('userTutorProfilesOverlay')">
+              <span>Tutor &amp; Admin Profiles</span>
+            </button>
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-primary" id="signOutBtn" onclick="handleAdminSignOut()">Sign Out</button>
+      </div>
+      <div class="nav-actions" id="adminGuestNav">
+        <a href="index.html" class="btn btn-ghost">Back to Home</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Admin Sign In / Create Account Gate -->
+    <section class="glass-card auth-gate-wrap" id="adminAuthGate">
+      <div class="card-accent-bar"></div>
+      <div class="auth-gate-body">
+        <span class="eyebrow">Restricted Access</span>
+        <h1 id="adminAuthTitle">Admin Sign In</h1>
+        <p class="subtitle" id="adminAuthSubtitle">Sign in with your administrator credentials or create an admin account to continue.</p>
+
+        <div class="auth-tabs">
+          <button type="button" class="btn btn-primary" id="adminSignInTab" onclick="setAdminAuthMode('signin')">Sign In</button>
+          <button type="button" class="btn btn-ghost" id="adminSignUpTab" onclick="setAdminAuthMode('signup')">Create Account</button>
+        </div>
+
+        <form id="adminAuthForm" onsubmit="handleAdminAuthSubmit(event)">
+          <div id="adminSignUpFields" style="display:none;">
+            <div class="form-group">
+              <label for="adminFullName">Full Name</label>
+              <input type="text" id="adminFullName" placeholder="Administrator full name" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="adminEmail">Email Address</label>
+            <input type="email" id="adminEmail" required placeholder="admin@paradoxacademy.co.za" />
+          </div>
+          <div class="form-group">
+            <label for="adminPassword">Password</label>
+            <input type="password" id="adminPassword" required minlength="6" placeholder="••••••••" />
+          </div>
+          <button type="submit" class="btn btn-primary" id="adminAuthSubmitBtn" style="width:100%;">Sign In to Admin Panel</button>
+          <p class="feedback" id="adminAuthFeedback"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- Protected Admin Content (Hidden until signed in) -->
+    <div id="adminContent" style="display:none;">
+      <div class="header-row">
+        <div>
+          <span class="eyebrow">Operations &amp; Dispatch</span>
+          <h1>Paradox Academy Admin Panel</h1>
+          <p class="subtitle" id="adminMeta">Manage lesson inquiries, approve tutors, and assign learner hours</p>
+        </div>
+        <button type="button" class="btn btn-ghost" onclick="refreshAdminData()">Refresh Data</button>
+      </div>
+
+      <!-- KPI Cards -->
+      <section class="stats-grid">
+        <div class="glass-card stat-card">
+          <div class="card-accent-bar"></div>
+          <div class="stat-body">
+            <div class="stat-label">Open Inquiries</div>
+            <div class="stat-value accent" id="openInquiriesCount">0</div>
+          </div>
+        </div>
+        <div class="glass-card stat-card">
+          <div class="card-accent-bar"></div>
+          <div class="stat-body">
+            <div class="stat-label">Pending Reports</div>
+            <div class="stat-value" id="pendingReportsCount">0</div>
+          </div>
+        </div>
+        <div class="glass-card stat-card">
+          <div class="card-accent-bar"></div>
+          <div class="stat-body">
+            <div class="stat-label">Active Allocations</div>
+            <div class="stat-value" id="packagesCount">0</div>
+          </div>
+        </div>
+        <div class="glass-card stat-card">
+          <div class="card-accent-bar"></div>
+          <div class="stat-body">
+            <div class="stat-label">Tutor &amp; Admin Profiles</div>
+            <div class="stat-value" id="profilesCount">0</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pending Session Reports Queue (Hidden until tutors submit reports; disappears after all are approved) -->
+      <section class="glass-card section-card" id="pendingReportsCard" style="display:none;">
+        <div class="card-accent-bar"></div>
+        <div class="section-body">
+          <h2 class="section-title">Pending Session Reports (Requires Admin Approval)</h2>
+          <p class="subtitle" style="margin-bottom:14px;">Approved reports are removed from this admin queue while remaining visible to parents/tutors only within 24 hours of creation.</p>
+          <div class="table-wrap" id="pendingReportsTableContainer"></div>
+        </div>
+      </section>
+
+      <!-- Assign Learner Hour Allocation -->
+      <section class="glass-card section-card">
+        <div class="card-accent-bar"></div>
+        <div class="section-body">
+          <h2 class="section-title">Assign Learner Hour Allocation</h2>
+          <form id="assignPackageForm" onsubmit="handleAssignAllocation(event)">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="parentSelect">Parent Account</label>
+                <select id="parentSelect" required>
+                  <option value="">Select a parent...</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="tutorSelect">Tutor Allocated</label>
+                <select id="tutorSelect" required>
+                  <option value="">Select a tutor...</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="learnerName">Learner Name</label>
+                <input type="text" id="learnerName" required placeholder="e.g. Sipho Dlamini" />
+              </div>
+              <div class="form-group">
+                <label for="learnerGradeAlloc">Grade</label>
+                <select id="learnerGradeAlloc" required>
+                  <option value="">Select Grade</option>
+                  <option value="Grade 8">Grade 8</option>
+                  <option value="Grade 9">Grade 9</option>
+                  <option value="Grade 10">Grade 10</option>
+                  <option value="Grade 11">Grade 11</option>
+                  <option value="Grade 12">Grade 12</option>
+                  <option value="Cambridge">Cambridge</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="pkgSubject">Subject</label>
+                <input type="text" id="pkgSubject" required placeholder="e.g. Mathematics" />
+              </div>
+              <div class="form-group">
+                <label for="hoursTotal">Allocated Hours</label>
+                <input type="number" id="hoursTotal" min="0.5" max="200" step="0.5" value="10" required />
+              </div>
+            </div>
+            <button type="submit" id="assignPkgBtn" class="btn btn-primary" style="width:100%;">Save Learner Hour Allocation</button>
+            <p class="feedback" id="assignPkgFeedback"></p>
+          </form>
+        </div>
+      </section>
+
+      <!-- Approve New Tutor Form -->
+      <section class="glass-card section-card">
+        <div class="card-accent-bar"></div>
+        <div class="section-body">
+          <h2 class="section-title">Approve New Tutor (Sign-Up Whitelist)</h2>
+          <p class="subtitle" style="margin-bottom:14px;">Only emails added here can register a Tutor account. Open lists anytime from the 3 dots menu.</p>
+          <form id="approveTutorForm" onsubmit="handleApproveTutorSubmit(event)">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="approvedTutorName">Tutor Full Name</label>
+                <input type="text" id="approvedTutorName" required placeholder="e.g. Kabelo Mokoena" />
+              </div>
+              <div class="form-group">
+                <label for="approvedTutorEmail">Tutor Email Address</label>
+                <input type="email" id="approvedTutorEmail" required placeholder="tutor@example.com" />
+              </div>
+            </div>
+            <button type="submit" id="approveTutorBtn" class="btn btn-primary" style="width:100%;">Approve Tutor Email</button>
+            <p class="feedback" id="approveTutorFeedback"></p>
+          </form>
+        </div>
+      </section>
+
+      <!-- Lesson Inquiries -->
+      <section class="glass-card section-card">
+        <div class="card-accent-bar"></div>
+        <div class="section-body">
+          <h2 class="section-title">Incoming Lesson Inquiries</h2>
+          <p class="subtitle" style="margin-bottom:14px;">Approving a parent's inquiry automatically approves their email for account creation and moves it to Approved Parents inside the 3 dots menu.</p>
+          <div class="table-wrap" id="inquiriesTableContainer">
+            <div class="empty-state">No open lesson inquiries found.</div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Renew Hours Modal (Starts from 1 hour) -->
+  <div class="renew-backdrop" id="renewHoursModal" onclick="handleRenewBackdropClick(event)">
+    <div class="renew-card">
+      <div class="card-accent-bar"></div>
+      <div class="renew-body">
+        <div class="overlay-head" style="margin-bottom:8px;">
+          <h2 class="overlay-title" style="font-size:1.1rem;">Renew Learner Hours</h2>
+          <button type="button" class="close-overlay-btn" onclick="closeRenewModal()" aria-label="Close">&times;</button>
+        </div>
+        <p class="subtitle" id="renewModalSubtitle" style="margin-bottom:14px;">Choose how many hours to add (minimum 1 hour).</p>
+        <form id="renewHoursForm" onsubmit="handleConfirmRenew(event)">
+          <input type="hidden" id="renewAllocationId" />
+          <div class="form-group">
+            <label for="renewHoursInput">Hours to Renew (starts from 1 hr)</label>
+            <input type="number" id="renewHoursInput" min="1" max="200" step="0.5" value="1" required />
+          </div>
+          <div class="action-row" style="justify-content:flex-end;">
+            <button type="button" class="btn btn-ghost" onclick="closeRenewModal()">Cancel</button>
+            <button type="submit" class="btn btn-gold" id="confirmRenewBtn">Apply Renewal</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Blurred Overlay Modal 0: Tutor Payouts & Reset -->
+  <div class="overlay-backdrop" id="tutorPayoutsOverlay" onclick="handleOverlayBackdropClick(event, 'tutorPayoutsOverlay')">
+    <div class="overlay-modal">
+      <div class="card-accent-bar"></div>
+      <div class="overlay-body">
+        <div class="overlay-head">
+          <h2 class="overlay-title">Tutor Payouts &amp; Reset</h2>
+          <button type="button" class="close-overlay-btn" onclick="closeOverlayModal('tutorPayoutsOverlay')" aria-label="Close">&times;</button>
+        </div>
+        <p class="subtitle" style="margin-bottom:16px;">Once you pay a tutor in real money, click <strong>Mark Paid &amp; Reset</strong> to bring their payout and unpaid hours back to 0 so they start counting fresh.</p>
+        <div class="table-wrap" id="tutorPayoutsTableContainer">
+          <div class="empty-state">No tutors found.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Blurred Overlay Modal 1: Learner Hour Allocation -->
+  <div class="overlay-backdrop" id="learnerAllocationsOverlay" onclick="handleOverlayBackdropClick(event, 'learnerAllocationsOverlay')">
+    <div class="overlay-modal">
+      <div class="card-accent-bar"></div>
+      <div class="overlay-body">
+        <div class="overlay-head">
+          <h2 class="overlay-title">Learner Hour Allocation</h2>
+          <button type="button" class="close-overlay-btn" onclick="closeOverlayModal('learnerAllocationsOverlay')" aria-label="Close">&times;</button>
+        </div>
+        <p class="subtitle" style="margin-bottom:16px;">Learner name, grade, tutor allocated, and hours remaining. Click Renew to choose how many hours to add starting from 1 hour.</p>
+        <div class="table-wrap" id="packagesTableContainer">
+          <div class="empty-state">No learner hour allocations yet.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Blurred Overlay Modal 2: Whitelisted Tutors -->
+  <div class="overlay-backdrop" id="whitelistedTutorsOverlay" onclick="handleOverlayBackdropClick(event, 'whitelistedTutorsOverlay')">
+    <div class="overlay-modal">
+      <div class="card-accent-bar"></div>
+      <div class="overlay-body">
+        <div class="overlay-head">
+          <h2 class="overlay-title">Whitelisted Tutors</h2>
+          <button type="button" class="close-overlay-btn" onclick="closeOverlayModal('whitelistedTutorsOverlay')" aria-label="Close">&times;</button>
+        </div>
+        <p class="subtitle" style="margin-bottom:16px;">Approved tutor emails authorized to create a Tutor Portal account.</p>
+        <div class="table-wrap" id="approvedTutorsTableContainer">
+          <div class="empty-state">No whitelisted tutors yet.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Blurred Overlay Modal 3: Approved Parents -->
+  <div class="overlay-backdrop" id="approvedParentsOverlay" onclick="handleOverlayBackdropClick(event, 'approvedParentsOverlay')">
+    <div class="overlay-modal">
+      <div class="card-accent-bar"></div>
+      <div class="overlay-body">
+        <div class="overlay-head">
+          <h2 class="overlay-title">Approved Parents</h2>
+          <button type="button" class="close-overlay-btn" onclick="closeOverlayModal('approvedParentsOverlay')" aria-label="Close">&times;</button>
+        </div>
+        <p class="subtitle" style="margin-bottom:16px;">Approved parent inquiries and accounts. Complete removal is enabled once a parent's remaining hours reach 0.</p>
+        <div class="table-wrap" id="approvedParentsTableContainer">
+          <div class="empty-state">No approved parents yet.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Blurred Overlay Modal 4: Tutor & Admin Profiles -->
+  <div class="overlay-backdrop" id="userTutorProfilesOverlay" onclick="handleOverlayBackdropClick(event, 'userTutorProfilesOverlay')">
+    <div class="overlay-modal">
+      <div class="card-accent-bar"></div>
+      <div class="overlay-body">
+        <div class="overlay-head">
+          <h2 class="overlay-title">Tutor &amp; Admin Profiles</h2>
+          <button type="button" class="close-overlay-btn" onclick="closeOverlayModal('userTutorProfilesOverlay')" aria-label="Close">&times;</button>
+        </div>
+        <p class="subtitle" style="margin-bottom:16px;">Review registered tutor and admin profiles, banking details, and uploaded documents.</p>
+        <div class="table-wrap" id="profilesTableContainer">
+          <div class="empty-state">No tutor or admin profiles yet.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="supabase-config.js"></script>
+  <script>
+    const sb = window.paradoxSupabase;
+    let adminAuthMode = 'signin';
+    let profilesById = {};
+    let profilesByEmail = {};
+    let allocationsList = [];
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function setAdminAuthMode(mode) {
+      adminAuthMode = mode;
+      const isSignUp = mode === 'signup';
+      document.getElementById('adminSignUpFields').style.display = isSignUp ? 'block' : 'none';
+      document.getElementById('adminFullName').required = isSignUp;
+      document.getElementById('adminSignInTab').className = isSignUp ? 'btn btn-ghost' : 'btn btn-primary';
+      document.getElementById('adminSignUpTab').className = isSignUp ? 'btn btn-primary' : 'btn btn-ghost';
+      document.getElementById('adminAuthTitle').textContent = isSignUp ? 'Create Admin Account' : 'Admin Sign In';
+      document.getElementById('adminAuthSubtitle').textContent = isSignUp
+        ? 'Create an administrator account using your approved admin email.'
+        : 'Sign in with your administrator credentials to continue.';
+      document.getElementById('adminAuthSubmitBtn').textContent = isSignUp ? 'Create Admin Account' : 'Sign In to Admin Panel';
+      document.getElementById('adminAuthFeedback').textContent = '';
+    }
+
+    function showAdminPortal(emailLabel = '') {
+      document.getElementById('adminMoreDropdown')?.classList.remove('open');
+      document.getElementById('adminAuthGate').style.display = 'none';
+      document.getElementById('adminGuestNav').style.display = 'none';
+      document.getElementById('adminAuthedNav').style.display = 'flex';
+      document.getElementById('adminContent').style.display = 'block';
+      if (emailLabel) {
+        document.getElementById('adminMeta').textContent = `Signed in as ${emailLabel} — Manage inquiries, approvals, reports, and hours`;
+      }
+    }
+
+    async function handleAdminAuthSubmit(e) {
+      e.preventDefault();
+      if (!sb) return;
+
+      const email = document.getElementById('adminEmail').value.trim().toLowerCase();
+      const password = document.getElementById('adminPassword').value;
+      const feedback = document.getElementById('adminAuthFeedback');
+      const submitBtn = document.getElementById('adminAuthSubmitBtn');
+
+      submitBtn.disabled = true;
+      feedback.style.color = '#4b5563';
+      feedback.textContent = adminAuthMode === 'signup' ? 'Creating admin account...' : 'Signing in...';
+
+      if (adminAuthMode === 'signup') {
+        const fullName = document.getElementById('adminFullName').value.trim();
+        const { data, error } = await sb.auth.signUp({
+          email,
+          password,
+          options: {
+            data: {
+              role: 'admin',
+              full_name: fullName
+            }
+          }
+        });
+
+        submitBtn.disabled = false;
+        if (error) {
+          feedback.style.color = '#b91c1c';
+          feedback.textContent = error.message;
+          return;
+        }
+
+        if (data.session) {
+          showAdminPortal(email);
+          await refreshAdminData();
+        } else {
+          feedback.style.color = '#15803d';
+          feedback.textContent = 'Admin account created! Confirm your email if required, then sign in.';
+        }
+        return;
+      }
+
+      const { data, error } = await sb.auth.signInWithPassword({ email, password });
+      if (error) {
+        submitBtn.disabled = false;
+        feedback.style.color = '#b91c1c';
+        feedback.textContent = error.message;
+        return;
+      }
+
+      const { data: profile, error: profErr } = await sb
+        .from('profiles')
+        .select('role, full_name')
+        .eq('id', data.user.id)
+        .single();
+
+      submitBtn.disabled = false;
+      if (profErr || !profile || profile.role !== 'admin') {
+        feedback.style.color = '#b91c1c';
+        feedback.textContent = 'Access denied: this account does not have Admin privileges.';
+        await sb.auth.signOut();
+        return;
+      }
+
+      showAdminPortal(profile.full_name || email);
+      await refreshAdminData();
+    }
+
+    async function handleAdminSignOut() {
+      if (sb) {
+        await sb.auth.signOut();
+      }
+      document.getElementById('adminMoreDropdown')?.classList.remove('open');
+      document.getElementById('adminContent').style.display = 'none';
+      document.getElementById('adminAuthedNav').style.display = 'none';
+      document.getElementById('adminGuestNav').style.display = 'flex';
+      document.getElementById('adminAuthGate').style.display = 'block';
+      document.getElementById('adminAuthForm').reset();
+      setAdminAuthMode('signin');
+    }
+
+    function toggleMoreMenu(e) {
+      e.stopPropagation();
+      document.getElementById('adminMoreDropdown')?.classList.toggle('open');
+    }
+
+    function openOverlayModal(overlayId) {
+      document.getElementById('adminMoreDropdown')?.classList.remove('open');
+      document.getElementById(overlayId)?.classList.add('open');
+    }
+
+    function closeOverlayModal(overlayId) {
+      document.getElementById(overlayId)?.classList.remove('open');
+    }
+
+    function handleOverlayBackdropClick(e, overlayId) {
+      if (e.target.id === overlayId) {
+        closeOverlayModal(overlayId);
+      }
+    }
+
+    function openRenewModal(allocationId, learnerName) {
+      document.getElementById('renewAllocationId').value = allocationId;
+      document.getElementById('renewModalSubtitle').textContent = `Renew hours for ${learnerName} (starts from 1 hour).`;
+      document.getElementById('renewHoursInput').value = '1';
+      document.getElementById('renewHoursModal')?.classList.add('open');
+      document.getElementById('renewHoursInput')?.focus();
+    }
+
+    function closeRenewModal() {
+      document.getElementById('renewHoursModal')?.classList.remove('open');
+      document.getElementById('renewHoursForm')?.reset();
+    }
+
+    function handleRenewBackdropClick(e) {
+      if (e.target.id === 'renewHoursModal') {
+        closeRenewModal();
+      }
+    }
+
+    document.addEventListener('click', () => {
+      document.getElementById('adminMoreDropdown')?.classList.remove('open');
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        document.getElementById('adminMoreDropdown')?.classList.remove('open');
+        if (document.getElementById('renewHoursModal')?.classList.contains('open')) {
+          closeRenewModal();
+          return;
+        }
+        document.querySelectorAll('.overlay-backdrop.open').forEach((el) => {
+          el.classList.remove('open');
+        });
+      }
+    });
+
+    async function refreshAdminData() {
+      if (!sb) return;
+      const { data: { session } } = await sb.auth.getSession();
+      if (!session) return;
+
+      const [
+        { data: profiles },
+        { data: inquiries },
+        { data: allocations },
+        { data: tutorsWhitelist },
+        { data: parentsWhitelist },
+        { data: allReports }
+      ] = await Promise.all([
+        sb.from('profiles').select('*').order('created_at', { ascending: false }),
+        sb.from('lesson_inquiries').select('*').order('created_at', { ascending: false }),
+        sb.from('hour_allocations').select('*').order('created_at', { ascending: false }),
+        sb.from('approved_tutors').select('*').order('approved_at', { ascending: false }),
+        sb.from('approved_parents').select('*').order('approved_at', { ascending: false }),
+        sb.from('session_reports').select('*').order('created_at', { ascending: false })
+      ]);
+
+      profilesById = {};
+      profilesByEmail = {};
+      (profiles || []).forEach((p) => {
+        profilesById[p.id] = p;
+        if (p.email) {
+          profilesByEmail[String(p.email).trim().toLowerCase()] = p;
+        }
+      });
+
+      allocationsList = allocations || [];
+      const pendingReports = (allReports || []).filter((r) => r.status === 'pending');
+      const staffProfiles = (profiles || []).filter((p) => p.role === 'tutor' || p.role === 'admin');
+
+      const openInq = (inquiries || []).filter((i) => i.status === 'pending');
+      document.getElementById('openInquiriesCount').textContent = String(openInq.length);
+      document.getElementById('pendingReportsCount').textContent = String(pendingReports.length);
+      document.getElementById('packagesCount').textContent = String(allocationsList.length);
+      document.getElementById('profilesCount').textContent = String(staffProfiles.length);
+
+      populateAccountDropdowns(profiles || []);
+      renderPendingReports(pendingReports);
+      renderTutorPayouts(profiles || [], allReports || []);
+      renderInquiries(openInq);
+      renderAllocations(allocationsList);
+      renderWhitelistedTutors(tutorsWhitelist || []);
+      renderApprovedParents(parentsWhitelist || [], inquiries || []);
+      renderProfiles(staffProfiles);
+    }
+
+    function populateAccountDropdowns(profiles) {
+      const parentSelect = document.getElementById('parentSelect');
+      const tutorSelect = document.getElementById('tutorSelect');
+      const parents = profiles.filter((p) => p.role === 'parent');
+      const tutors = profiles.filter((p) => p.role === 'tutor');
+
+      parentSelect.innerHTML = '<option value="">Select a parent...</option>' + parents
+        .map((p) => `<option value="${escapeHtml(p.id)}">${escapeHtml(p.full_name)} (${escapeHtml(p.email)})</option>`)
+        .join('');
+
+      tutorSelect.innerHTML = '<option value="">Select a tutor...</option>' + tutors
+        .map((t) => `<option value="${escapeHtml(t.id)}">${escapeHtml(t.full_name)} (${escapeHtml(t.email)})</option>`)
+        .join('');
+    }
+
+    function renderPendingReports(reports) {
+      const card = document.getElementById('pendingReportsCard');
+      const container = document.getElementById('pendingReportsTableContainer');
+      if (!reports || !reports.length) {
+        if (container) container.innerHTML = '';
+        if (card) card.style.display = 'none';
+        return;
+      }
+
+      if (card) card.style.display = 'block';
+      container.innerHTML = `
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Tutor</th>
+              <th>Parent</th>
+              <th>Hours Used</th>
+              <th>Topics &amp; Notes</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${reports.map((r) => {
+              const tutorName = profilesById[r.tutor_id]?.full_name || 'Tutor';
+              const parentName = profilesById[r.parent_id]?.full_name || 'Parent';
+              return `
+                <tr>
+                  <td>${escapeHtml(r.session_date)}</td>
+                  <td>${escapeHtml(tutorName)}</td>
+                  <td>${escapeHtml(parentName)}</td>
+                  <td><strong>${Number(r.hours_used).toFixed(1)} hrs</strong></td>
+                  <td>
+                    <div><strong>${escapeHtml(r.topics_covered)}</strong></div>
+                    <div style="color:var(--text-muted);font-size:0.82rem;">${escapeHtml(r.progress_notes || '')}</div>
+                  </td>
+                  <td>
+                    <button type="button" class="btn btn-primary btn-sm" onclick="approveSessionReport('${escapeHtml(r.id)}')">Approve</button>
+                  </td>
+                </tr>
+              `;
+            }).join('')}
+          </tbody>
+        </table>
+      `;
+    }
+
+    async function approveSessionReport(reportId) {
+      if (!sb) return;
+      const { error } = await sb
+        .from('session_reports')
+        .update({ status: 'approved', approved_at: new Date().toISOString() })
+        .eq('id', reportId);
+
+      if (!error) {
+        await refreshAdminData();
+      }
+    }
+
+    function renderTutorPayouts(profiles, allReports) {
+      const container = document.getElementById('tutorPayoutsTableContainer');
+      const tutors = (profiles || []).filter((p) => p.role === 'tutor');
+      if (!tutors.length) {
+        container.innerHTML = '<div class="empty-state">No registered tutors yet.</div>';
+        return;
+      }
+
+      container.innerHTML = `
+        <table>
+          <thead>
+            <tr>
+              <th>Tutor</th>
+              <th>Banking Details</th>
+              <th>Unpaid Hours</th>
+              <th>Amount Owed</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${tutors.map((t) => {
+              const unpaidReports = (allReports || []).filter((r) => r.tutor_id === t.id && r.status !== 'paid');
+              const unpaidHours = unpaidReports.reduce((sum, r) => sum + Number(r.hours_used || 0), 0);
+              const owedAmount = unpaidHours * 100;
+              const bankInfo = t.bank_name
+                ? `${escapeHtml(t.bank_name)} • ${escapeHtml(t.account_number || '')}`
+                : '<span style="color:var(--text-muted);">No banking details saved</span>';
+
+              return `
+                <tr>
+                  <td>
+                    <strong>${escapeHtml(t.full_name)}</strong>
+                    <div style="color:var(--text-muted);font-size:0.82rem;">${escapeHtml(t.email)}</div>
+                  </td>
+                  <td style="font-size:0.84rem;">${bankInfo}</td>
+                  <td><strong>${unpaidHours.toFixed(1)} hrs</strong></td>
+                  <td><strong style="color:var(--accent-red);">R ${owedAmount.toFixed(0)}</strong></td>
+                  <td>
+                    ${unpaidHours > 0
+                      ? `<button type="button" class="btn btn-primary btn-sm" onclick="markTutorPaidAndReset('${escapeHtml(t.id)}')">Mark Paid &amp; Reset</button>`
+                      : `<span class="pill">Settled (R 0)</span>`
+                    }
+                  </td>
+                </tr>
+              `;
+            }).join('')}
+          </tbody>
+        </table>
+      `;
+    }
+
+    async function markTutorPaidAndReset(tutorId) {
+      if (!sb || !tutorId) return;
+      const { error } = await sb
+        .from('session_reports')
+        .update({ status: 'paid' })
+        .eq('tutor_id', tutorId)
+        .neq('status', 'paid');
+
+      if (!error) {
+        await refreshAdminData();
+      }
+    }
+
+    function renderInquiries(openInquiries) {
+      const container = document.getElementById('inquiriesTableContainer');
+      if (!openInquiries.length) {
+        container.innerHTML = '<div class="empty-state">No open lesson inquiries found.</div>';
+        return;
+      }
+
+      container.innerHTML = `
+        <table>
+          <thead>
+            <tr>
+              <th>Parent</th>
+              <th>Contact</th>
+              <th>Grade &amp; Subject</th>
+              <th>Notes</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${openInquiries.map((inq) => `
+              <tr>
+                <td><strong>${escapeHtml(inq.parent_name)}</strong></td>
+                <td>
+                  <div>${escapeHtml(inq.parent_email)}</div>
+                  <div style="color:var(--text-muted);font-size:0.82rem;">${escapeHtml(inq.parent_phone || '')}</div>
+                </td>
+                <td>${escapeHtml(inq.learner_grade)} &bull; ${escapeHtml(inq.subject)}</td>
+                <td>${escapeHtml(inq.notes || '-')}</td>
+                <td><span class="pill">${escapeHtml(inq.status)}</span></td>
+                <td>
+                  <div class="action-row">
+                    <button type="button" class="btn btn-primary btn-sm" onclick="approveInquiryParent('${escapeHtml(inq.id)}', '${escapeHtml(inq.parent_name)}', '${escapeHtml(inq.parent_email)}')">Approve Parent</button>
+                    <button type="button" class="btn btn-ghost btn-sm" onclick="declineInquiry('${escapeHtml(inq.id)}')">Decline</button>
+                  </div>
+                </td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      `;
+    }
+
+    async function approveInquiryParent(inquiryId, parentName, parentEmail) {
+      if (!sb) return;
+      const cleanEmail = String(parentEmail).trim().toLowerCase();
+
+      await sb.from('approved_parents').upsert([{
+        email: cleanEmail,
+        full_name: parentName
+      }], { onConflict: 'email' });
+
+      await sb.from('lesson_inquiries')
+        .update({ status: 'approved' })
+        .eq('id', inquiryId);
+
+      await refreshAdminData();
+    }
+
+    async function declineInquiry(inquiryId) {
+      if (!sb) return;
+      await sb.from('lesson_inquiries').update({ status: 'declined' }).eq('id', inquiryId);
+      await refreshAdminData();
+    }
+
+    async function handleApproveTutorSubmit(e) {
+      e.preventDefault();
+      if (!sb) return;
+
+      const btn = document.getElementById('approveTutorBtn');
+      const fb = document.getElementById('approveTutorFeedback');
+      const fullName = document.getElementById('approvedTutorName').value.trim();
+      const email = document.getElementById('approvedTutorEmail').value.trim().toLowerCase();
+
+      btn.disabled = true;
+      const { error } = await sb.from('approved_tutors').upsert([{ email, full_name: fullName }], { onConflict: 'email' });
+      btn.disabled = false;
+
+      if (error) {
+        fb.style.color = '#b91c1c';
+        fb.textContent = error.message;
+        return;
+      }
+
+      fb.style.color = '#15803d';
+      fb.textContent = `Tutor email ${email} added to whitelist.`;
+      e.target.reset();
+      await refreshAdminData();
+    }
+
+    async function handleAssignAllocation(e) {
+      e.preventDefault();
+      if (!sb) return;
+
+      const btn = document.getElementById('assignPkgBtn');
+      const fb = document.getElementById('assignPkgFeedback');
+      const hoursTotal = Number(document.getElementById('hoursTotal').value);
+
+      const payload = {
+        parent_id: document.getElementById('parentSelect').value,
+        tutor_id: document.getElementById('tutorSelect').value,
+        learner_name: document.getElementById('learnerName').value.trim(),
+        grade: document.getElementById('learnerGradeAlloc').value,
+        subject: document.getElementById('pkgSubject').value.trim(),
+        hours_total: hoursTotal,
+        hours_remaining: hoursTotal
+      };
+
+      btn.disabled = true;
+      const { error } = await sb.from('hour_allocations').insert([payload]);
+      btn.disabled = false;
+
+      if (error) {
+        fb.style.color = '#b91c1c';
+        fb.textContent = error.message;
+        return;
+      }
+
+      fb.style.color = '#15803d';
+      fb.textContent = 'Learner hour allocation saved and synced to Tutor & Parent portals.';
+      e.target.reset();
+      await refreshAdminData();
+    }
+
+    function renderAllocations(allocations) {
+      const container = document.getElementById('packagesTableContainer');
+      if (!allocations.length) {
+        container.innerHTML = '<div class="empty-state">No learner hour allocations yet.</div>';
+        return;
+      }
+
+      container.innerHTML = `
+        <table>
+          <thead>
+            <tr>
+              <th>Learner</th>
+              <th>Grade &amp; Subject</th>
+              <th>Tutor Allocated</th>
+              <th>Hours Remaining</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${allocations.map((a) => {
+              const tutorName = profilesById[a.tutor_id]?.full_name || 'Tutor';
+              const rem = Number(a.hours_remaining);
+              return `
+                <tr>
+                  <td><strong>${escapeHtml(a.learner_name)}</strong></td>
+                  <td>${escapeHtml(a.grade)} &bull; ${escapeHtml(a.subject)}</td>
+                  <td>${escapeHtml(tutorName)}</td>
+                  <td><strong>${rem.toFixed(1)} / ${Number(a.hours_total).toFixed(1)} hrs</strong></td>
+                  <td>
+                    <div class="action-row">
+                      <button type="button" class="btn btn-gold btn-sm" onclick="openRenewModal('${escapeHtml(a.id)}', '${escapeHtml(a.learner_name)}')">Renew Hours</button>
+                      <button type="button" class="btn btn-ghost btn-sm" onclick="removeAllocation('${escapeHtml(a.id)}')">Remove</button>
+                    </div>
+                  </td>
+                </tr>
+              `;
+            }).join('')}
+          </tbody>
+        </table>
+      `;
+    }
+
+    async function handleConfirmRenew(e) {
+      e.preventDefault();
+      if (!sb) return;
+
+      const allocationId = document.getElementById('renewAllocationId').value;
+      const hoursToAdd = Number(document.getElementById('renewHoursInput').value);
+      if (!allocationId || !Number.isFinite(hoursToAdd) || hoursToAdd < 1) return;
+
+      const currentAlloc = allocationsList.find((a) => a.id === allocationId);
+      if (!currentAlloc) return;
+
+      const btn = document.getElementById('confirmRenewBtn');
+      btn.disabled = true;
+
+      const nextRemaining = Number(currentAlloc.hours_remaining || 0) + hoursToAdd;
+      const nextTotal = Number(currentAlloc.hours_total || 0) + hoursToAdd;
+
+      const { error } = await sb
+        .from('hour_allocations')
+        .update({
+          hours_remaining: nextRemaining,
+          hours_total: nextTotal
+        })
+        .eq('id', allocationId);
+
+      btn.disabled = false;
+      if (!error) {
+        closeRenewModal();
+        await refreshAdminData();
+      }
+    }
+
+    async function removeAllocation(id) {
+      if (!sb) return;
+      await sb.from('hour_allocations').delete().eq('id', id);
+      await refreshAdminData();
+    }
+
+    function renderWhitelistedTutors(tutors) {
+      const container = document.getElementById('approvedTutorsTableContainer');
+      if (!tutors.length) {
+        container.innerHTML = '<div class="empty-state">No whitelisted tutors yet.</div>';
+        return;
+      }
+
+      container.innerHTML = `
+        <table>
+          <thead><tr><th>Name</th><th>Email</th><th>Approved</th></tr></thead>
+          <tbody>
+            ${tutors.map((t) => `
+              <tr>
+                <td>${escapeHtml(t.full_name)}</td>
+                <td>${escapeHtml(t.email)}</td>
+                <td>${new Date(t.approved_at).toLocaleDateString()}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function getParentRemainingHours(email) {
+      const cleanEmail = String(email || '').trim().toLowerCase();
+      const profile = profilesByEmail[cleanEmail];
+      if (!profile) return 0;
+
+      return allocationsList
+        .filter((a) => a.parent_id === profile.id)
+        .reduce((sum, a) => sum + Number(a.hours_remaining || 0), 0);
+    }
+
+    function renderApprovedParents(parents, allInquiries) {
+      const container = document.getElementById('approvedParentsTableContainer');
+      const approvedInquiryParents = (allInquiries || [])
+        .filter((i) => i.status === 'approved')
+        .map((i) => ({
+          email: String(i.parent_email || '').trim().toLowerCase(),
+          full_name: i.parent_name,
+          approved_at: i.created_at
+        }));
+
+      const mergedByEmail = new Map();
+      (parents || []).forEach((p) => {
+        const key = String(p.email || '').trim().toLowerCase();
+        if (key) mergedByEmail.set(key, { ...p, email: key });
+      });
+      approvedInquiryParents.forEach((p) => {
+        if (p.email && !mergedByEmail.has(p.email)) {
+          mergedByEmail.set(p.email, p);
+        }
+      });
+
+      const rows = Array.from(mergedByEmail.values());
+      if (!rows.length) {
+        container.innerHTML = '<div class="empty-state">No approved parents yet.</div>';
+        return;
+      }
+
+      container.innerHTML = `
+        <table>
+          <thead>
+            <tr>
+              <th>Parent</th>
+              <th>Email</th>
+              <th>Hours Remaining</th>
+              <th>Removal Option</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows.map((p) => {
+              const remHours = getParentRemainingHours(p.email);
+              const hoursDepleted = remHours <= 0;
+              return `
+                <tr>
+                  <td><strong>${escapeHtml(p.full_name)}</strong></td>
+                  <td>${escapeHtml(p.email)}</td>
+                  <td><strong>${remHours.toFixed(1)} hrs</strong></td>
+                  <td>
+                    ${hoursDepleted
+                      ? `<button type="button" class="btn btn-primary btn-sm" onclick="removeApprovedParentCompletely('${escapeHtml(p.email)}')">Remove Completely</button>`
+                      : `<span style="color:var(--text-muted);font-size:0.82rem;">Available once hours reach 0</span>`
+                    }
+                  </td>
+                </tr>
+              `;
+            }).join('')}
+          </tbody>
+        </table>
+      `;
+    }
+
+    async function removeApprovedParentCompletely(email) {
+      if (!sb) return;
+      const cleanEmail = String(email || '').trim().toLowerCase();
+      if (!cleanEmail) return;
+
+      const remHours = getParentRemainingHours(cleanEmail);
+      if (remHours > 0) return;
+
+      const profile = profilesByEmail[cleanEmail];
+      if (profile?.id) {
+        await sb.from('hour_allocations').delete().eq('parent_id', profile.id);
+        await sb.from('session_reports').delete().eq('parent_id', profile.id);
+        await sb.from('profiles').delete().eq('id', profile.id);
+      }
+
+      await sb.from('lesson_inquiries').delete().ilike('parent_email', cleanEmail);
+      await sb.from('approved_parents').delete().eq('email', cleanEmail);
+
+      await refreshAdminData();
+    }
+
+    function renderProfiles(profiles) {
+      const container = document.getElementById('profilesTableContainer');
+      const filteredProfiles = (profiles || []).filter((p) => p.role === 'tutor' || p.role === 'admin');
+      if (!filteredProfiles.length) {
+        container.innerHTML = '<div class="empty-state">No tutor or admin profiles yet.</div>';
+        return;
+      }
+
+      container.innerHTML = `
+        <table>
+          <thead>
+            <tr>
+              <th>Name &amp; Role</th>
+              <th>Email &amp; Phone</th>
+              <th>Banking</th>
+              <th>Uploaded Docs</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${filteredProfiles.map((p) => {
+              const docs = [
+                p.cv_path ? `CV: ${p.cv_path}` : null,
+                p.id_doc_path ? `ID: ${p.id_doc_path}` : null,
+                Array.isArray(p.extra_docs_paths) && p.extra_docs_paths.length ? `Extra (${p.extra_docs_paths.length})` : null
+              ].filter(Boolean).join(' | ') || 'None';
+
+              return `
+                <tr>
+                  <td><strong>${escapeHtml(p.full_name)}</strong> <span class="pill">${escapeHtml(p.role)}</span></td>
+                  <td><div>${escapeHtml(p.email)}</div><div style="color:var(--text-muted);font-size:0.82rem;">${escapeHtml(p.phone || '')}</div></td>
+                  <td>${escapeHtml(p.bank_name ? `${p.bank_name} (${p.account_number || ''})` : '-')}</td>
+                  <td style="font-size:0.82rem;">${escapeHtml(docs)}</td>
+                </tr>
+              `;
+            }).join('')}
+          </tbody>
+        </table>
+      `;
+    }
+
+    (async function initAdminSession() {
+      if (!sb) return;
+      const { data: { session } } = await sb.auth.getSession();
+      if (!session) return;
+
+      const { data: profile } = await sb
+        .from('profiles')
+        .select('role, full_name, email')
+        .eq('id', session.user.id)
+        .single();
+
+      if (profile && profile.role === 'admin') {
+        showAdminPortal(profile.full_name || profile.email);
+        await refreshAdminData();
+      }
+    })();
+  </script>
+</body>
+</html>

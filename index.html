@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paradox Academy | Private Mathematics & Science Tutoring</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Match button.nav-pill-glass styling and red hover state to link nav pills */
+    .nav-links button.nav-pill-glass {
+      appearance: none;
+      -webkit-appearance: none;
+      font-family: inherit;
+      font-size: inherit;
+      font-weight: inherit;
+      line-height: inherit;
+      letter-spacing: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    .nav-links a.nav-pill-glass:hover,
+    .nav-links a.nav-pill-glass:focus-visible,
+    .nav-links button.nav-pill-glass:hover,
+    .nav-links button.nav-pill-glass:focus-visible {
+      color: #dc2626;
+      border-color: rgba(220, 38, 38, 0.55);
+      background: rgba(255, 255, 255, 0.92);
+    }
+
+    /* Safe modal framing so tall pop-ups never clip off the top or bottom */
+    .modal-overlay.active {
+      display: flex !important;
+      align-items: flex-start !important;
+      justify-content: center !important;
+      padding: 28px 16px !important;
+      overflow-y: auto !important;
+    }
+
+    .modal-overlay .modal-box {
+      position: relative;
+      width: 100%;
+      max-width: 640px;
+      max-height: calc(100vh - 56px);
+      overflow-y: auto;
+      margin: auto;
+      padding-top: 28px;
+    }
+
+    .modal-overlay .form-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .modal-overlay .form-group {
+      min-width: 0;
+    }
+
+    .modal-overlay .modal-close {
+      position: sticky;
+      top: 0;
+      float: right;
+      z-index: 5;
+    }
+
+    @media (max-width: 600px) {
+      .modal-overlay .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Deeply Diffused Background Canvas for Clear Glassmorphism -->
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="ambient-blob blob-1"></div>
+    <div class="ambient-blob blob-2"></div>
+    <div class="ambient-blob blob-3"></div>
+  </div>
+
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="#home" class="logo">
+        <img src="logo.png" alt="Paradox Academy Logo" class="brand-logo" />
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#home" class="nav-pill-glass">Home</a>
+        <a href="#about" class="nav-pill-glass">About</a>
+        <a href="#subjects" class="nav-pill-glass">Subjects</a>
+        <a href="#how-it-works" class="nav-pill-glass">How It Works</a>
+        <button type="button" class="nav-pill-glass" onclick="openBookingModal()">Book a Tutor</button>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn btn-glass-red-border" onclick="openLoginModal('tutor')">Tutor Login</button>
+        <button type="button" class="btn btn-glass-red-border" onclick="openLoginModal('parent')">Parent Login</button>
+      </div>
+
+      <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">&#9776;</button>
+    </div>
+  </header>
+
+  <!-- Opening Centered Banner with Background Photo Slot -->
+  <section id="home" class="opening-section">
+    <div class="container">
+      <div class="opening-banner glass-banner">
+        <!-- Replace 'banner-bg.jpg' in style.css with your background photo -->
+        <div class="banner-bg-image" aria-hidden="true"></div>
+        <div class="banner-glass-scrim" aria-hidden="true"></div>
+        <div class="banner-top-rule"></div>
+
+        <div class="banner-content">
+          <h1 class="banner-brand">Paradox Academy</h1>
+          <h2 class="banner-headline">The <span class="text-red">ART</span> of Tutoring</h2>
+          <p class="banner-subtext">
+            Precision Tutoring in Mathematics &amp; Physical Sciences.
+          </p>
+          <div class="banner-actions">
+            <button type="button" onclick="openBookingModal({ urgent: true })" class="btn btn-glass-red-border btn-lg">Request Urgent Lesson</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Overview & Ecosystem Section -->
+  <section id="overview" class="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <span class="glass-pill-tag mb-18">CAPS &bull; IEB &bull; Cambridge</span>
+        <h2>Precision Tutoring in <span class="text-red">Mathematics</span> &amp; <span class="text-red">Physical Sciences</span>.</h2>
+        <p>
+          We connect dedicated learners with vetted, high-performing tutors for personalized one-on-one instruction online or in person. Transparent progress tracking and structured session reporting for complete peace of mind.
+        </p>
+        <div class="hero-buttons">
+          <button type="button" onclick="openBookingModal()" class="btn btn-glass-red-border btn-glass-primary btn-lg">Request a Tutor</button>
+          <a href="#subjects" class="btn btn-glass-red-border btn-lg">Explore Subjects</a>
+        </div>
+        <div class="hero-trust">
+          <div><strong class="trust-highlight">1-on-1</strong> Tailored Lessons</div>
+          <span class="divider">&bull;</span>
+          <div><strong class="trust-highlight">Verified</strong> Session Reports</div>
+          <span class="divider">&bull;</span>
+          <div><strong class="trust-highlight">Flexible</strong> Online &amp; In-Person</div>
+        </div>
+      </div>
+
+      <div class="hero-card glass-card">
+        <div class="card-accent-bar"></div>
+        <h3>Parent &amp; Tutor Ecosystem</h3>
+        <p class="card-subtitle">Managed academic support without the guesswork.</p>
+        <ul class="feature-checklist">
+          <li>
+            <span class="check-red">&#10003;</span>
+            <div>
+              <strong>Post-Session Progress Reports</strong>
+              <p>Parents receive detailed feedback after every single lesson.</p>
+            </div>
+          </li>
+          <li>
+            <span class="check-red">&#10003;</span>
+            <div>
+              <strong>Live Hour Tracking</strong>
+              <p>Monitor remaining tutoring hours and lesson history anytime.</p>
+            </div>
+          </li>
+          <li>
+            <span class="check-red">&#10003;</span>
+            <div>
+              <strong>Curated Tutor Matching</strong>
+              <p>Matched specifically to your child's curriculum and academic goals.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">About Paradox Academy</span>
+        <h2>Built on Clarity, Accountability, and Results</h2>
+        <p>
+          Great tutoring goes beyond explaining formulas it requires structure, consistency, and clear communication between the tutor, learner, and parent.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <div class="glass-card card-pad">
+          <div class="card-accent-bar"></div>
+          <span class="glass-pill-tag mb-14">01</span>
+          <h3>Vetted Specialists</h3>
+          <p>Our tutors possess strong academic backgrounds and proven experience breaking down complex concepts into manageable steps.</p>
+        </div>
+        <div class="glass-card card-pad">
+          <div class="card-accent-bar"></div>
+          <span class="glass-pill-tag mb-14">02</span>
+          <h3>Full Transparency</h3>
+          <p>Through our dedicated Parent Portal, you never have to wonder what was covered in a lesson or how many hours remain in your package.</p>
+        </div>
+        <div class="glass-card card-pad">
+          <div class="card-accent-bar"></div>
+          <span class="glass-pill-tag mb-14">03</span>
+          <h3>Exam-Focused Strategy</h3>
+          <p>We focus on foundational understanding, past-paper technique, and building the confidence required to excel under exam conditions.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Subjects Section -->
+  <section id="subjects" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Our Core Focus</span>
+        <h2>Subjects &amp; Curricula</h2>
+        <p>Specialized support for High School learners across CAPS, IEB, and Cambridge (IGCSE &amp; AS/A-Level).</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="subject-card glass-card">
+          <div class="card-accent-bar"></div>
+          <div class="subject-header">
+            <h3>Mathematics</h3>
+            <span class="glass-pill-tag">Grades 8 &ndash; 12</span>
+          </div>
+          <p>From building algebraic fluency in lower grades to mastering Calculus and Euclidean Geometry for final matriculation exams.</p>
+        </div>
+
+        <div class="subject-card glass-card">
+          <div class="card-accent-bar"></div>
+          <div class="subject-header">
+            <h3>Physical Sciences</h3>
+            <span class="glass-pill-tag">Grades 10 &ndash; 12</span>
+          </div>
+          <p>Structured, principle-first coaching across both Physics and Chemistry, turning intimidating problem statements into step-by-step solutions.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section id="how-it-works" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Simple Process</span>
+        <h2>How Paradox Academy Works</h2>
+      </div>
+
+      <div class="grid-3">
+        <div class="glass-card card-pad">
+          <div class="card-accent-bar"></div>
+          <span class="glass-pill-tag mb-14">Step 01</span>
+          <h3>Submit an Inquiry</h3>
+          <p>Tell us the learner's grade, curriculum, subjects needed, and preferred tutoring format (online or in-person).</p>
+        </div>
+        <div class="glass-card card-pad">
+          <div class="card-accent-bar"></div>
+          <span class="glass-pill-tag mb-14">Step 02</span>
+          <h3>Tutor Matching &amp; Hours</h3>
+          <p>We assign the right specialist, set up your Parent Portal account, and load your chosen lesson hour package.</p>
+        </div>
+        <div class="glass-card card-pad">
+          <div class="card-accent-bar"></div>
+          <span class="glass-pill-tag mb-14">Step 03</span>
+          <h3>Learn &amp; Track Progress</h3>
+          <p>Lessons take place on your preferred platform (Zoom, Google Meet, or in-person), with reports logged directly to your dashboard.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <!-- Hidden SVG gradient definition for footer icons -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <linearGradient id="paradox-icon-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#dc2626" />
+          <stop offset="100%" stop-color="#facc15" />
+        </linearGradient>
+      </defs>
+    </svg>
+
+    <div class="container footer-grid">
+      <div class="footer-brand-col">
+        <a href="#home" class="footer-logo">
+          <img src="logo.png" alt="Paradox Academy Logo" class="brand-logo" />
+        </a>
+      </div>
+
+      <div>
+        <h4>Contact &amp; Offices</h4>
+        <ul class="footer-icon-list">
+          <li>
+            <svg class="footer-icon" viewBox="0 0 24 24" fill="none" stroke="url(#paradox-icon-grad)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="16" rx="2.5"></rect>
+              <path d="M2.5 6.5 12 13l9.5-6.5"></path>
+            </svg>
+            <a href="mailto:admissions@paradoxacademy.co.za">admissions@paradoxacademy.co.za</a>
+          </li>
+          <li>
+            <svg class="footer-icon" viewBox="0 0 24 24" fill="none" stroke="url(#paradox-icon-grad)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15.05 5A5 5 0 0 1 19 8.95M15.05 1A9 9 0 0 1 23 8.94m-1 7.98v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path>
+            </svg>
+            <a href="tel:+27000000000">+27 (00) 000 0000</a>
+          </li>
+          <li>
+            <svg class="footer-icon" viewBox="0 0 24 24" fill="none" stroke="url(#paradox-icon-grad)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"></path>
+              <path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"></path>
+            </svg>
+            <a href="https://wa.me/27000000000" target="_blank" rel="noopener noreferrer">+27 (00) 000 0000</a>
+          </li>
+          <li>
+            <svg class="footer-icon" viewBox="0 0 24 24" fill="none" stroke="url(#paradox-icon-grad)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-6.2 8-12a8 8 0 0 0-16 0c0 5.8 8 12 8 12z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            <span>Add your office / location here</span>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Socials</h4>
+        <ul class="footer-icon-list">
+          <li>
+            <svg class="footer-icon" viewBox="0 0 24 24" fill="none" stroke="url(#paradox-icon-grad)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2.5" y="2.5" width="19" height="19" rx="5"></rect>
+              <circle cx="12" cy="12" r="4"></circle>
+              <circle cx="17.5" cy="6.5" r="1.2" fill="url(#paradox-icon-grad)" stroke="none"></circle>
+            </svg>
+            <a href="#home">@yourhandle</a>
+          </li>
+          <li>
+            <svg class="footer-icon" viewBox="0 0 24 24" fill="none" stroke="url(#paradox-icon-grad)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 18V5l12-2v13"></path>
+              <circle cx="6" cy="18" r="3"></circle>
+              <circle cx="18" cy="16" r="3"></circle>
+            </svg>
+            <a href="#home">@yourhandle</a>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#subjects">Subjects</a></li>
+          <li><button type="button" onclick="openBookingModal()" style="background:none;border:none;padding:0;font:inherit;color:inherit;cursor:pointer;">Book a Tutor</button></li>
+          <li>
+            <a href="YOUR_GOOGLE_FORM_LINK_HERE" target="_blank" rel="noopener noreferrer" class="footer-tutor-apply">
+              Become a Tutor &rarr;
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Portals</h4>
+        <ul>
+          <li><a href="parent-dashboard.html">Parent Dashboard Login</a></li>
+          <li><a href="tutor-dashboard.html">Tutor Dashboard Login</a></li>
+          <li><a href="admin.html" class="footer-admin-link">Admin Login</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2026 Paradox Academy. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Floating Glassmorphism WhatsApp Button -->
+  <a
+    href="https://wa.me/27688763636?text=Hi%20Paradox%20Academy%2C%20I%20would%20like%20to%20inquire%20about%20tutoring."
+    target="_blank"
+    rel="noopener noreferrer"
+    class="whatsapp-float"
+    aria-label="WhatsApp Paradox Academy"
+  >
+    <span class="wa-icon-badge" aria-hidden="true">
+      <svg viewBox="0 0 32 32" width="20" height="20" fill="currentColor">
+        <path d="M16.004 3.2c-7.06 0-12.8 5.74-12.8 12.8 0 2.256.59 4.46 1.71 6.404L3.2 28.8l6.564-1.722A12.74 12.74 0 0 0 16.004 28.8c7.06 0 12.8-5.74 12.8-12.8s-5.74-12.8-12.8-12.8zm0 23.38c-1.98 0-3.92-.532-5.616-1.538l-.402-.238-3.896 1.022 1.04-3.798-.262-.416A10.556 10.556 0 0 1 5.424 16c0-5.834 4.746-10.58 10.58-10.58 5.834 0 10.58 4.746 10.58 10.58 0 5.834-4.746 10.58-10.58 10.58zm5.804-7.926c-.318-.16-1.882-.928-2.174-1.034-.292-.106-.504-.16-.716.16-.212.318-.822 1.034-1.008 1.246-.186.212-.372.238-.69.08-.318-.16-1.344-.496-2.56-1.58-.946-.844-1.584-1.886-1.77-2.204-.186-.318-.02-.49.14-.648.144-.142.318-.372.478-.558.16-.186.212-.318.318-.53.106-.212.054-.398-.026-.558-.08-.16-.716-1.724-.982-2.362-.258-.62-.52-.536-.716-.546l-.61-.01c-.212 0-.558.08-.85.398-.292.318-1.114 1.088-1.114 2.654 0 1.566 1.14 3.078 1.3 3.29.16.212 2.244 3.426 5.436 4.804.76.328 1.352.524 1.814.67.762.242 1.456.208 2.004.126.612-.092 1.882-.77 2.148-1.512.266-.742.266-1.378.186-1.512-.08-.134-.292-.212-.61-.372z"/>
+      </svg>
+    </span>
+    <span class="wa-label">WhatsApp</span>
+  </a>
+
+  <!-- Book a Tutor / Urgent Lesson Pop-Up Modal -->
+  <div class="modal-overlay" id="bookingModal">
+    <div class="modal-box glass-modal">
+      <div class="card-accent-bar"></div>
+      <button type="button" class="modal-close" onclick="closeBookingModal()" aria-label="Close modal">&times;</button>
+      <span class="section-tag" id="bookingModalTag">Get Started</span>
+      <h2 id="bookingModalTitle">Request a Tutor Today</h2>
+      <p class="modal-sub" id="bookingModalSubtitle">Fill in your details and our academic coordinator will reach out within 24 hours to match your child with the right tutor.</p>
+
+      <form class="booking-form" id="inquiryForm">
+        <div class="form-group">
+          <label for="parentName">Parent / Guardian Full Name</label>
+          <input type="text" id="parentName" required placeholder="e.g. Thabo Mokoena" />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="parentEmail">Email Address</label>
+            <input type="email" id="parentEmail" required placeholder="name@example.com" />
+          </div>
+          <div class="form-group">
+            <label for="parentPhone">Phone / WhatsApp Number</label>
+            <input type="tel" id="parentPhone" required placeholder="e.g. 072 123 4567" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="learnerGrade">Learner Grade</label>
+            <select id="learnerGrade" required>
+              <option value="">Select Grade</option>
+              <option value="Grade 8">Grade 8</option>
+              <option value="Grade 9">Grade 9</option>
+              <option value="Grade 10">Grade 10</option>
+              <option value="Grade 11">Grade 11</option>
+              <option value="Grade 12">Grade 12</option>
+              <option value="Cambridge">Cambridge (IGCSE / A-Level)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="subjectSelect">Subject(s)</label>
+            <select id="subjectSelect" required>
+              <option value="">Select Subject</option>
+              <option value="Mathematics">Mathematics</option>
+              <option value="Physical Sciences">Physical Sciences</option>
+              <option value="Both Maths & Science">Both Mathematics &amp; Physical Sciences</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="notes">Additional Notes (Curriculum, Goals, Online/In-Person)</label>
+          <textarea id="notes" rows="3" placeholder="Tell us a bit about where the learner needs help..."></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-glass-red-border btn-glass-primary btn-full">Submit Request</button>
+        <p class="form-feedback" id="formFeedback"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Login & Sign-Up Modal -->
+  <div class="modal-overlay" id="loginModal">
+    <div class="modal-box glass-modal">
+      <div class="card-accent-bar"></div>
+      <button type="button" class="modal-close" onclick="closeLoginModal()" aria-label="Close modal">&times;</button>
+      <span class="section-tag" id="modalRoleTag">Portal Access</span>
+      <h2 id="modalTitle">Sign In</h2>
+      <p class="modal-sub" id="modalSubtitle">Enter your credentials to access your dashboard.</p>
+
+      <div class="auth-mode-toggle" style="display:flex;gap:8px;margin-bottom:18px;">
+        <button type="button" class="btn btn-glass-red-border btn-glass-primary" id="signInTabBtn" onclick="setAuthMode('signin')" style="flex:1;padding:8px 12px;">Sign In</button>
+        <button type="button" class="btn btn-glass-red-border" id="signUpTabBtn" onclick="setAuthMode('signup')" style="flex:1;padding:8px 12px;">Create Account</button>
+      </div>
+
+      <form id="loginForm" onsubmit="handlePreviewLogin(event)">
+        <input type="hidden" id="loginRole" value="parent" />
+
+        <div id="signUpFields" style="display:none;">
+          <div class="form-group">
+            <label for="signupName">Full Name</label>
+            <input type="text" id="signupName" placeholder="e.g. Lerato Dlamini" />
+          </div>
+          <div class="form-group">
+            <label for="signupPhone">Phone / WhatsApp Number</label>
+            <input type="tel" id="signupPhone" placeholder="e.g. 072 123 4567" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="loginEmail">Email Address</label>
+          <input type="email" id="loginEmail" required placeholder="you@example.com" />
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" required minlength="6" placeholder="••••••••" />
+        </div>
+        <button type="submit" id="authSubmitBtn" class="btn btn-glass-red-border btn-glass-primary btn-full">Access Dashboard</button>
+        <p class="form-feedback" id="loginFeedback"></p>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="supabase-config.js"></script>
+  <script>
+    const sb = window.paradoxSupabase;
+
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const navLinks = document.getElementById('navLinks');
+
+    if (mobileMenuBtn && navLinks) {
+      mobileMenuBtn.addEventListener('click', () => {
+        navLinks.classList.toggle('active');
+      });
+
+      navLinks.querySelectorAll('a, button').forEach((item) => {
+        item.addEventListener('click', () => {
+          navLinks.classList.remove('active');
+        });
+      });
+    }
+
+    const bookingModal = document.getElementById('bookingModal');
+    const bookingModalTag = document.getElementById('bookingModalTag');
+    const bookingModalTitle = document.getElementById('bookingModalTitle');
+    const bookingModalSubtitle = document.getElementById('bookingModalSubtitle');
+    const notesField = document.getElementById('notes');
+    const formFeedback = document.getElementById('formFeedback');
+    const inquiryForm = document.getElementById('inquiryForm');
+
+    function openBookingModal(options = {}) {
+      const { urgent = false, pkg = '' } = options;
+      formFeedback.textContent = '';
+
+      if (notesField) {
+        notesField.value = notesField.value.replace('[URGENT LESSON REQUEST]', '').trim();
+      }
+
+      if (urgent) {
+        bookingModalTag.textContent = 'Priority Dispatch';
+        bookingModalTitle.textContent = 'Request Urgent Lesson';
+        bookingModalSubtitle.textContent = 'Need fast support before a test or exam? Submit your details and we will prioritize matching you.';
+        if (notesField) {
+          notesField.value = notesField.value
+            ? `[URGENT LESSON REQUEST] ${notesField.value}`
+            : '[URGENT LESSON REQUEST] ';
+        }
+      } else {
+        bookingModalTag.textContent = 'Get Started';
+        bookingModalTitle.textContent = 'Request a Tutor Today';
+        bookingModalSubtitle.textContent = 'Fill in your details and our academic coordinator will reach out within 24 hours to match your child with the right tutor.';
+      }
+
+      if (pkg && notesField && !notesField.value.includes(pkg)) {
+        const prefix = notesField.value.trim() ? notesField.value.trim() + ' | ' : '';
+        notesField.value = `${prefix}Interested in: ${pkg}`;
+      }
+
+      bookingModal.classList.add('active');
+    }
+
+    function closeBookingModal() {
+      bookingModal.classList.remove('active');
+      inquiryForm?.reset();
+      formFeedback.textContent = '';
+    }
+
+    bookingModal.addEventListener('click', (e) => {
+      if (e.target === bookingModal) closeBookingModal();
+    });
+
+    const loginModal = document.getElementById('loginModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalSubtitle = document.getElementById('modalSubtitle');
+    const modalRoleTag = document.getElementById('modalRoleTag');
+    const loginRoleInput = document.getElementById('loginRole');
+    const loginFeedback = document.getElementById('loginFeedback');
+    const signUpFields = document.getElementById('signUpFields');
+    const signInTabBtn = document.getElementById('signInTabBtn');
+    const signUpTabBtn = document.getElementById('signUpTabBtn');
+    const authSubmitBtn = document.getElementById('authSubmitBtn');
+    const loginForm = document.getElementById('loginForm');
+    let authMode = 'signin';
+
+    function getRoleLabel(role) {
+      if (role === 'admin') return 'Admin';
+      if (role === 'tutor') return 'Tutor';
+      return 'Parent';
+    }
+
+    function getDashboardUrl(role) {
+      if (role === 'admin') return 'admin.html';
+      if (role === 'tutor') return 'tutor-dashboard.html';
+      return 'parent-dashboard.html';
+    }
+
+    function setAuthMode(mode) {
+      authMode = mode;
+      loginFeedback.textContent = '';
+      const role = loginRoleInput.value;
+      const roleLabel = getRoleLabel(role);
+      const isSignUp = mode === 'signup';
+
+      signUpFields.style.display = isSignUp ? 'block' : 'none';
+      document.getElementById('signupName').required = isSignUp;
+      document.getElementById('signupPhone').required = isSignUp;
+
+      signInTabBtn.classList.toggle('btn-glass-primary', !isSignUp);
+      signUpTabBtn.classList.toggle('btn-glass-primary', isSignUp);
+
+      modalTitle.textContent = isSignUp ? `Create ${roleLabel} Account` : `${roleLabel} Dashboard Login`;
+      modalSubtitle.textContent = isSignUp
+        ? `Register a new ${roleLabel.toLowerCase()} account (requires Admin approval).`
+        : `Sign in to access your ${roleLabel.toLowerCase()} dashboard.`;
+      authSubmitBtn.textContent = isSignUp ? `Create ${roleLabel} Account` : 'Access Dashboard';
+    }
+
+    function openLoginModal(role) {
+      loginRoleInput.value = role;
+      const roleLabel = getRoleLabel(role);
+      modalRoleTag.textContent = `${roleLabel} Portal`;
+      loginFeedback.textContent = '';
+      setAuthMode('signin');
+      loginModal.classList.add('active');
+    }
+
+    function closeLoginModal() {
+      loginModal.classList.remove('active');
+      loginForm?.reset();
+      loginFeedback.textContent = '';
+    }
+
+    loginModal.addEventListener('click', (e) => {
+      if (e.target === loginModal) closeLoginModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (loginModal?.classList.contains('active')) closeLoginModal();
+        if (bookingModal?.classList.contains('active')) closeBookingModal();
+        navLinks?.classList.remove('active');
+      }
+    });
+
+    inquiryForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!sb) return;
+
+      const submitBtn = inquiryForm.querySelector('button[type="submit"]');
+      submitBtn.disabled = true;
+      formFeedback.style.color = '#4b5563';
+      formFeedback.textContent = 'Submitting your request...';
+
+      const payload = {
+        parent_name: document.getElementById('parentName').value.trim(),
+        parent_email: document.getElementById('parentEmail').value.trim().toLowerCase(),
+        parent_phone: document.getElementById('parentPhone').value.trim(),
+        learner_grade: document.getElementById('learnerGrade').value,
+        subject: document.getElementById('subjectSelect').value,
+        notes: document.getElementById('notes').value.trim(),
+        status: 'pending'
+      };
+
+      const { error } = await sb.from('lesson_inquiries').insert([payload]);
+
+      submitBtn.disabled = false;
+      if (error) {
+        formFeedback.style.color = '#b91c1c';
+        formFeedback.textContent = 'Could not submit inquiry: ' + error.message;
+        return;
+      }
+
+      formFeedback.style.color = '#15803d';
+      formFeedback.textContent = 'Request received! Once approved by Admin, you can create your Parent Portal account.';
+      e.target.reset();
+    });
+
+    async function handlePreviewLogin(e) {
+      e.preventDefault();
+      if (!sb) return;
+
+      const role = loginRoleInput.value;
+      const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+      const password = document.getElementById('loginPassword').value;
+
+      authSubmitBtn.disabled = true;
+      loginFeedback.style.color = '#4b5563';
+      loginFeedback.textContent = authMode === 'signup' ? 'Verifying approval & creating account...' : 'Signing in...';
+
+      if (authMode === 'signup') {
+        const fullName = document.getElementById('signupName').value.trim();
+        const phone = document.getElementById('signupPhone').value.trim();
+
+        const { data, error } = await sb.auth.signUp({
+          email,
+          password,
+          options: {
+            data: {
+              role,
+              full_name: fullName,
+              phone
+            }
+          }
+        });
+
+        authSubmitBtn.disabled = false;
+        if (error) {
+          loginFeedback.style.color = '#b91c1c';
+          loginFeedback.textContent = error.message;
+          return;
+        }
+
+        if (data.session) {
+          window.location.href = getDashboardUrl(role);
+        } else {
+          loginFeedback.style.color = '#15803d';
+          loginFeedback.textContent = 'Account created! Check your email to confirm your address, then sign in.';
+        }
+        return;
+      }
+
+      const { data, error } = await sb.auth.signInWithPassword({ email, password });
+
+      if (error) {
+        authSubmitBtn.disabled = false;
+        loginFeedback.style.color = '#b91c1c';
+        loginFeedback.textContent = error.message;
+        return;
+      }
+
+      const { data: profile, error: profileErr } = await sb
+        .from('profiles')
+        .select('role')
+        .eq('id', data.user.id)
+        .single();
+
+      authSubmitBtn.disabled = false;
+      if (profileErr || !profile) {
+        loginFeedback.style.color = '#b91c1c';
+        loginFeedback.textContent = 'Profile not found. Please contact Paradox Academy Admin.';
+        await sb.auth.signOut();
+        return;
+      }
+
+      if (profile.role !== role && profile.role !== 'admin') {
+        loginFeedback.style.color = '#b91c1c';
+        loginFeedback.textContent = `This account is registered as a ${getRoleLabel(profile.role)}. Please use the ${getRoleLabel(profile.role)} Login button.`;
+        await sb.auth.signOut();
+        return;
+      }
+
+      window.location.href = getDashboardUrl(profile.role);
+    }
+  </script>
+</body>
+</html>
